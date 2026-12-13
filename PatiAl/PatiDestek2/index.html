@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PatiDestek 🐾 | Sokak Hayvanlarına Dijital Küpe, Sevgi ve Destek Portalı</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Leaflet.js Harita CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Özel CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="ust-menu" id="ustMenu">
+        <a href="#anasayfa" class="logo">
+            <span class="logo-ikon">🐾</span>
+            <span class="logo-metin">Pati<strong>Destek</strong></span>
+        </a>
+
+        <nav id="anaNav">
+            <a href="#anasayfa"><i class="fa-solid fa-house"></i> Ana Sayfa</a>
+            <a href="#harita-bolumu"><i class="fa-solid fa-map-location-dot"></i> Pati Haritası</a>
+            <a href="#hayvanlar"><i class="fa-solid fa-paw"></i> Hayvanlarımız</a>
+            <a href="#hayvanKayit"><i class="fa-solid fa-plus-circle"></i> Hayvan Ekle</a>
+            <a href="#yardim"><i class="fa-solid fa-triangle-exclamation"></i> Acil Yardım</a>
+            <a href="#mutlu-sonlar"><i class="fa-solid fa-heart"></i> Mutlu Sonlar</a>
+            <a href="#hakkimizda"><i class="fa-solid fa-circle-info"></i> Hakkımızda</a>
+        </nav>
+
+        <div class="menu-aksiyonlar">
+            <button id="canliKonumBtn" class="canli-konum-btn" title="Canlı GPS Konumunuza Bağlanın">
+                <span class="canli-nokta-yanip-sonen"></span> <span id="canliKonumMetin">Canlı Konum</span>
+            </button>
+            <button id="temaDegistirBtn" class="tema-btn" title="Karanlık/Aydınlık Mod" aria-label="Tema Değiştir">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="acilRehberBtn" class="acil-btn-mini" title="Acil Veteriner & İhbar Numaraları">
+                <i class="fa-solid fa-phone-volume"></i> <span>Acil Hatlar</span>
+            </button>
+            <button id="mobilMenuBtn" class="mobil-menu-btn" aria-label="Menüyü Aç/Kapat">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO (GİRİŞ) BÖLÜMÜ -->
+        <section class="hero" id="anasayfa">
+            <div class="hero-icerik">
+                <span class="etiket"><i class="fa-solid fa-qrcode"></i> DİJİTAL QR KÜPE & TASMA DESTEKLİ TAKİP SİSTEMİ</span>
+
+                <h1>Onların Dünyasını<br>
+                    <span>Birlikte Güzelleştirelim!</span>
+                </h1>
+
+                <p>
+                    Sokaktaki can dostlarımızı haritada görün, akıllı QR tasma ve kulak küpeleriyle aşı, 
+                    kısırlaştırma ve sağlık geçmişlerini takip edin; acil durumlarda zamana karşı yarışın!
+                </p>
+
+                <div class="hero-butonlar">
+                    <a href="#hayvanlar" class="buton birincil" id="heroHayvanlarBtn">
+                        <i class="fa-solid fa-paw"></i> 🐾 Hayvanlarımızı Gör
+                    </a>
+                    <a href="#hayvanKayit" class="buton ikincil">
+                        <i class="fa-solid fa-plus-circle"></i> + Hayvan Kaydet
+                    </a>
+                    <a href="#harita-bolumu" class="buton ikincil">
+                        <i class="fa-solid fa-map-location-dot"></i> Canlı Harita
+                    </a>
+                    <a href="#yardim" class="buton acil-buton">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 🚨 Yardım Bildir
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-gorsel">
+                <div class="pati-kart">
+                    <div class="buyuk-pati"><i class="fa-solid fa-paw"></i></div>
+                    <h3>Akıllı QR Küpe ile Güvende!</h3>
+                    <p>Tasmadaki QR kodu tara, sağlık geçmişini gör ve anında gözlem ekle.</p>
+                    <div class="kalpler">
+                        <span>🐶</span>
+                        <span>❤️</span>
+                        <span>🏷️</span>
+                        <span>🐱</span>
+                        <span>✨</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İSTATİSTİKLER BÖLÜMÜ -->
+        <section class="istatistikler">
+            <div class="istatistik-kart" id="kartToplamHayvan" title="Tüm kayıtlı hayvanları listelemek için tıkla">
+                <div class="istatistik-ikon bg-pati"><i class="fa-solid fa-paw"></i></div>
+                <h3 id="toplamHayvan">0</h3>
+                <p>Kayıtlı Dostumuz</p>
+                <span class="istatistik-kart-ipucu">Tümünü İncele →</span>
+            </div>
+
+            <div class="istatistik-kart" id="kartToplamBildirim" title="Acil yardım bildirimlerine gitmek için tıkla">
+                <div class="istatistik-ikon bg-acil"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3 id="toplamBildirim">0</h3>
+                <p>Yardım Bildirimi</p>
+                <span class="istatistik-kart-ipucu">Bildirimlere Git →</span>
+            </div>
+
+            <div class="istatistik-kart" id="kartToplamKedi" title="Sadece kedileri filtrelemek için tıkla">
+                <div class="istatistik-ikon bg-kedi"><i class="fa-solid fa-cat"></i></div>
+                <h3 id="toplamKedi">0</h3>
+                <p>Kedi</p>
+                <span class="istatistik-kart-ipucu">Kedileri Listele →</span>
+            </div>
+
+            <div class="istatistik-kart" id="kartToplamKopek" title="Sadece köpekleri filtrelemek için tıkla">
+                <div class="istatistik-ikon bg-kopek"><i class="fa-solid fa-dog"></i></div>
+                <h3 id="toplamKopek">0</h3>
+                <p>Köpek</p>
+                <span class="istatistik-kart-ipucu">Köpekleri Listele →</span>
+            </div>
+
+            <div class="istatistik-kart" id="kartToplamYuva" title="Yuva arayan canları filtrelemek için tıkla">
+                <div class="istatistik-ikon bg-yuva"><i class="fa-solid fa-house-chimney-heart"></i></div>
+                <h3 id="toplamYuva">0</h3>
+                <p>Yuva Arayan</p>
+                <span class="istatistik-kart-ipucu">Yuva Arayanlar →</span>
+            </div>
+        </section>
+
+        <!-- KAYITLI HAYVANLARIMIZ & ARAMA/FİLTRE (İSTATİSTİKLERİN HEMEN ALTINDA) -->
+        <section class="hayvanlar-bolumu" id="hayvanlar">
+            <div class="bolum-baslik">
+                <span>CAN DOSTLARIMIZ</span>
+                <h2>🐾 Kayıtlı Hayvanlarımız & Dijital Pasaportları</h2>
+                <p>Mahallemizin sakinleri, QR küpeli dostlarımız ve sağlık karneleri.</p>
+            </div>
+
+            <!-- GELİŞMİŞ ARAMA VE FİLTRELEME -->
+            <div class="arama-filtre-kutusu">
+                <div class="arama-alani">
+                    <i class="fa-solid fa-magnifying-glass arama-ikon"></i>
+                    <input type="text" id="hayvanArama" placeholder="İsim, küpe no, renk veya konuma göre ara... (Örn: Pamuk, TR-PATI, Isparta)">
+                </div>
+
+                <div class="filtre-alanlari">
+                    <div class="filtre-secim">
+                        <label for="turFiltresi"><i class="fa-solid fa-filter"></i> Tür:</label>
+                        <select id="turFiltresi">
+                            <option value="Tümü">Tüm Türler</option>
+                            <option value="Kedi">🐱 Kediler</option>
+                            <option value="Köpek">🐶 Köpekler</option>
+                            <option value="Kuş">🐦 Kuşlar</option>
+                            <option value="Diğer">🐾 Diğerleri</option>
+                        </select>
+                    </div>
+
+                    <div class="filtre-secim">
+                        <label for="durumFiltresi"><i class="fa-solid fa-tag"></i> Durum:</label>
+                        <select id="durumFiltresi">
+                            <option value="Tümü">Tüm Durumlar</option>
+                            <option value="Sahiplendirilmeyi Bekliyor">🟢 Yuva / Sahiplendirme</option>
+                            <option value="Acil Tedavi">🔴 Acil Tedavi / Yaralı</option>
+                            <option value="Kayıp Aranıyor">🟡 Kayıp Aranıyor</option>
+                            <option value="Sokak Sakini">🔵 Sokak Sakini (Besleniyor)</option>
+                        </select>
+                    </div>
+
+                    <div class="veri-araclari">
+                        <button id="filtreTemizleBtn" type="button" class="btn-arac" title="Arama ve filtreleri sıfırla">
+                            <i class="fa-solid fa-rotate-left"></i> Filtreleri Sıfırla
+                        </button>
+                        <button id="disaAktarBtn" class="btn-arac" title="Verileri JSON olarak indir">
+                            <i class="fa-solid fa-download"></i> Dışa Aktar
+                        </button>
+                        <label for="iceAktarInput" class="btn-arac" title="JSON yedeği yükle">
+                            <i class="fa-solid fa-upload"></i> İçe Aktar
+                        </label>
+                        <input type="file" id="iceAktarInput" accept=".json" style="display: none;">
+                        <a href="#hayvanKayit" class="btn-arac btn-vurgulu" title="Yeni bir dostumuzun kaydını oluştur">
+                            <i class="fa-solid fa-plus-circle"></i> + Yeni Dost Ekle
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HAYVAN KARTLARI LİSTESİ -->
+            <div id="hayvanListesi" class="hayvan-grid"></div>
+        </section>
+
+        <!-- İNTERAKTİF PATİ HARİTASI BÖLÜMÜ -->
+        <section class="harita-bolumu" id="harita-bolumu">
+            <div class="bolum-baslik">
+                <span>CANLI TAKİP</span>
+                <h2>🗺️ İnteraktif Pati ve Yardım Haritası</h2>
+                <p>Bulunduğun bölgedeki dostlarımızı ve acil yardım çağrılarını harita üzerinden incele.</p>
+            </div>
+
+            <div class="harita-filtre-bar">
+                <div class="harita-filtre-sol">
+                    <div class="harita-filtre-butonlar">
+                        <button class="harita-filtre-btn aktif" data-filtre="hepsi">
+                            <i class="fa-solid fa-layer-group"></i> Tümü
+                        </button>
+                        <button class="harita-filtre-btn" data-filtre="hayvanlar">
+                            <i class="fa-solid fa-paw"></i> Hayvan Kayıtları
+                        </button>
+                        <button class="harita-filtre-btn" data-filtre="bildirimler">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Acil Bildirimler
+                        </button>
+                    </div>
+
+                    <div class="harita-katman-secici">
+                        <button type="button" class="harita-katman-btn aktif" id="katmanSokakBtn" title="Canlı Renkli Sokak Haritası">
+                            <i class="fa-solid fa-map"></i> Sokak
+                        </button>
+                        <button type="button" class="harita-katman-btn" id="katmanUyduBtn" title="Gerçek Uydu Görüntüsü">
+                            <i class="fa-solid fa-satellite"></i> Uydu
+                        </button>
+                    </div>
+                </div>
+
+                <div class="harita-filtre-sag">
+                    <button type="button" id="haritaCanliKonumBtn" class="harita-canli-btn" title="Canlı GPS Konumunuza Odaklanın">
+                        <i class="fa-solid fa-crosshairs"></i> 📍 Canlı Konumuma Odaklan
+                    </button>
+                    <div class="harita-bilgi-notu">
+                        <i class="fa-solid fa-circle-info"></i> Pinlere tıklayarak detayları görebilirsiniz.
+                    </div>
+                </div>
+            </div>
+
+            <div id="patiHaritasi" class="harita-kapsayici"></div>
+        </section>
+
+        <!-- ÖZELLİKLER & HİZMETLER -->
+        <section class="ozellikler">
+            <div class="bolum-baslik">
+                <span>NE YAPIYORUZ?</span>
+                <h2>Minik Dostlarımız İçin Akıllı Çözümler</h2>
+                <p>Onların hayatına dokunmak için teknolojiyi sevgiyle buluşturuyoruz.</p>
+            </div>
+
+            <div class="kartlar">
+                <article class="kart ozellik-karti">
+                    <div class="kart-ikon"><i class="fa-solid fa-qrcode"></i></div>
+                    <h3>Dijital QR Küpe & Tasma</h3>
+                    <p>Sokak hayvanlarına güvenli tasma veya küpe takarak aşı, kısırlaştırma ve tedavi geçmişini QR kod ile takip edin.</p>
+                    <a href="#hayvanlar">QR Kodları İncele →</a>
+                </article>
+
+                <article class="kart ozellik-karti">
+                    <div class="kart-ikon"><i class="fa-solid fa-kit-medical"></i></div>
+                    <h3>Acil Yardım & Tedavi</h3>
+                    <p>Yaralı, hasta veya aç sokak hayvanlarını anında sisteme bildirin, gönüllüler ve belediyeler müdahale etsin.</p>
+                    <a href="#yardim">Yardım Çağrısı Yap →</a>
+                </article>
+
+                <article class="kart ozellik-karti">
+                    <div class="kart-ikon"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3>Sağlık & Gözlem Geçmişi</h3>
+                    <p>Veterinerler ve gönüllüler aşı, kısırlaştırma ve besleme tarihlerini kaydetsin; vatandaşlar anlık gözlemlerini eklesin.</p>
+                    <a href="#hayvanKayit">Kayıt Oluştur →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- HAYVAN KAYIT FORMU -->
+        <section class="kayit-bolumu" id="hayvanKayit">
+            <div class="bolum-baslik">
+                <span>BİR PATİ DAHA GÜVENDE</span>
+                <h2>📝 Yeni Hayvan & Dijital Küpe Kaydı Oluştur</h2>
+                <p>Sokakta gördüğün veya korumaya aldığın dostumuzu sağlık bilgileri ve QR küpesiyle sisteme kaydet.</p>
+            </div>
+
+            <form id="hayvanFormu" class="form-kart">
+                <div class="form-grid">
+                    <div class="form-grup">
+                        <label for="hayvanAdi"><i class="fa-solid fa-font"></i> Hayvanın Adı (Varsa / Tahmini)</label>
+                        <input type="text" id="hayvanAdi" placeholder="Örneğin: Duman, Boncuk" required>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="kayitTuru"><i class="fa-solid fa-paw"></i> Hayvan Türü</label>
+                        <select id="kayitTuru" required>
+                            <option value="">Tür seçiniz</option>
+                            <option value="Kedi">🐱 Kedi</option>
+                            <option value="Köpek">🐶 Köpek</option>
+                            <option value="Kuş">🐦 Kuş</option>
+                            <option value="Diğer">🐾 Diğer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="hayvanKupeNo"><i class="fa-solid fa-qrcode"></i> Küpe / Tasma Kimlik No</label>
+                        <div class="konum-input-alani">
+                            <input type="text" id="hayvanKupeNo" placeholder="Örn: TR-PATI-32-0045" required>
+                            <button type="button" id="kupeUretBtn" class="konum-al-btn" title="Otomatik Benzersiz Küpe No Üret">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Üret
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="hayvanRengi"><i class="fa-solid fa-palette"></i> Rengi & Ayırt Edici Özellikleri</label>
+                        <input type="text" id="hayvanRengi" placeholder="Örneğin: Sarı tekir, sol kulağı kesik" required>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="hayvanKisir"><i class="fa-solid fa-scissors"></i> Kısırlaştırma Durumu</label>
+                        <select id="hayvanKisir" required>
+                            <option value="Evet (Kısırlaştırıldı)">✅ Evet (Kısırlaştırıldı)</option>
+                            <option value="Hayır (Kısırlaştırılmadı)">❌ Hayır (Kısırlaştırılmadı)</option>
+                            <option value="Bilinmiyor">❓ Bilinmiyor / Tespit Edilemedi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="hayvanAsi"><i class="fa-solid fa-syringe"></i> Aşı Durumu</label>
+                        <select id="hayvanAsi" required>
+                            <option value="Aşıları Tam">💉 Aşıları Tam (Kuduz / Karma)</option>
+                            <option value="Eksik Aşıları Var">⚠️ Eksik Aşıları Var</option>
+                            <option value="Aşılanmadı">❌ Aşılanmadı</option>
+                            <option value="Bilinmiyor">❓ Bilinmiyor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="hayvanSaglik"><i class="fa-solid fa-heart-pulse"></i> Genel Sağlık Durumu</label>
+                        <select id="hayvanSaglik" required>
+                            <option value="Sağlıklı & Neşeli">🟢 Sağlıklı & Neşeli</option>
+                            <option value="Tedavi Görüyor">🟡 Tedavi Görüyor / Takipte</option>
+                            <option value="Engelli / Özel İlgi">🟣 Engelli / Özel İlgi Gerekiyor</option>
+                            <option value="Yaşlı / Hassas">⚪ Yaşlı / Hassas Can</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="hayvanDurumu"><i class="fa-solid fa-tag"></i> Platform Durumu</label>
+                        <select id="hayvanDurumu" required>
+                            <option value="Sokak Sakini">🔵 Sokak Sakini (Düzenli Besleniyor)</option>
+                            <option value="Sahiplendirilmeyi Bekliyor">🟢 Yuva Arayan (Sahiplendirme)</option>
+                            <option value="Acil Tedavi">🔴 Acil Tedavi / Yaralı</option>
+                            <option value="Kayıp Aranıyor">🟡 Kayıp Aranıyor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grup konum-grup">
+                    <label for="hayvanKonumu"><i class="fa-solid fa-location-dot"></i> Bulunduğu Konum / Mahalle</label>
+                    <div class="konum-input-alani">
+                        <input type="text" id="hayvanKonumu" placeholder="Örneğin: Isparta Merkez, Kafeler Cad." required>
+                        <button type="button" id="hayvanKonumBulBtn" class="konum-al-btn" title="Mevcut GPS Konumumu Getir">
+                            <i class="fa-solid fa-crosshairs"></i> Konumumu Al
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-grup foto-grup">
+                    <label for="hayvanFoto"><i class="fa-solid fa-camera"></i> Fotoğraf Yükle (İsteğe bağlı)</label>
+                    <div class="foto-yukleme-alani" id="fotoYukleKutusu">
+                        <input type="file" id="hayvanFoto" accept="image/*">
+                        <div class="foto-yukle-tasarim" id="fotoTaslak">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Fotoğraf seçmek için tıkla veya buraya sürükle</span>
+                            <small>Maksimum 5 MB (Otomatik optimize edilir)</small>
+                        </div>
+                        <div class="foto-onizleme-alani" id="fotoOnizlemeKapsayici" style="display: none;">
+                            <img id="fotoOnizlemeImg" alt="Önizleme">
+                            <button type="button" id="fotoKaldirBtn" class="foto-sil-btn" title="Fotoğrafı Kaldır">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grup">
+                    <label for="hayvanAciklama"><i class="fa-solid fa-comment-dots"></i> Ekstra Açıklama / Hikayesi</label>
+                    <textarea id="hayvanAciklama" rows="3" placeholder="Aşı geçmişi, huyu, beslenme durumu veya vatandaşlar için özel bir not..."></textarea>
+                </div>
+
+                <div class="form-buton-satiri" style="display: flex; gap: 12px; margin-top: 15px;">
+                    <button type="submit" class="form-buton ana-buton" style="margin: 0; flex: 1;">
+                        <i class="fa-solid fa-shield-heart"></i> 🐾 Dostumuzu & QR Küpesini Kaydet
+                    </button>
+                    <button type="button" id="hayvanFormSifirlaBtn" class="btn-arac" style="padding: 14px 20px;" title="Formu temizle">
+                        <i class="fa-solid fa-rotate-right"></i> Temizle
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- YARDIM BİLDİRİMİ VE ACİL HATLAR BÖLÜMÜ -->
+        <section class="yardim-bolumu" id="yardim">
+            <div class="bolum-baslik">
+                <span>ONLARIN SESİ OL</span>
+                <h2>🚨 Acil Yardım Bildirimi & Çağrılar</h2>
+                <p>Yardıma, mamaya veya veteriner desteğine muhtaç bir can gördüğünde anında bildir.</p>
+            </div>
+
+            <div class="yardim-grid">
+                <!-- BİLDİRİM FORMU -->
+                <div class="yardim-form-kolon">
+                    <form id="yardimFormu" class="form-kart">
+                        <h3><i class="fa-solid fa-triangle-exclamation"></i> Yeni Bildirim Oluştur</h3>
+                        
+                        <div class="form-grup">
+                            <label for="yardimHayvanTuru"><i class="fa-solid fa-paw"></i> Hayvan Türü</label>
+                            <select id="yardimHayvanTuru" required>
+                                <option value="">Tür seçiniz</option>
+                                <option value="Kedi">🐱 Kedi</option>
+                                <option value="Köpek">🐶 Köpek</option>
+                                <option value="Kuş">🐦 Kuş</option>
+                                <option value="Diğer">🐾 Diğer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-grup">
+                            <label for="yardimTuru"><i class="fa-solid fa-hand-holding-heart"></i> İhtiyaç Türü</label>
+                            <select id="yardimTuru" required>
+                                <option value="">İhtiyaç seçiniz</option>
+                                <option value="Yaralı / Acil Müdahale">🚨 Yaralı / Acil Müdahale</option>
+                                <option value="Veteriner Desteği">🩺 Hasta / Veteriner Desteği</option>
+                                <option value="Mama ve Su">🥣 Mama ve Su Desteği</option>
+                                <option value="Barınma / Kulübe">🏠 Soğuktan Korunma / Barınma</option>
+                                <option value="Terk Edilmiş Yavrular">🍼 Terk Edilmiş Yavrular</option>
+                                <option value="Kayıp QR Küpeli Hayvan">🏷️ Kayıp QR Küpeli Hayvan</option>
+                                <option value="Diğer">Diğer İhtiyaç</option>
+                            </select>
+                        </div>
+
+                        <div class="form-grup">
+                            <label for="yardimKonum"><i class="fa-solid fa-location-dot"></i> Bulunduğu Konum</label>
+                            <div class="konum-input-alani">
+                                <input type="text" id="yardimKonum" placeholder="Sokak, park veya açık tarif" required>
+                                <button type="button" id="yardimKonumBulBtn" class="konum-al-btn" title="GPS Konumunu Al">
+                                    <i class="fa-solid fa-crosshairs"></i> Konum Al
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-grup">
+                            <label for="yardimDetay"><i class="fa-solid fa-align-left"></i> Durum Detayı / Aciliyet</label>
+                            <textarea id="yardimDetay" rows="3" placeholder="Hayvanın genel durumu, tasma/küpe numarası varsa veya belirgin yarası nedir?" required></textarea>
+                        </div>
+
+                        <div class="form-buton-satiri" style="display: flex; gap: 12px; margin-top: 15px;">
+                            <button type="submit" class="form-buton acil-buton" style="margin: 0; flex: 1;">
+                                <i class="fa-solid fa-paper-plane"></i> 📢 Bildirimi Yayınla
+                            </button>
+                            <button type="button" id="yardimFormSifirlaBtn" class="btn-arac" style="padding: 14px 20px;" title="Formu temizle">
+                                <i class="fa-solid fa-rotate-right"></i> Temizle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ACİL YARDIM REHBERİ KUTUSU -->
+                <div class="yardim-rehber-kolon">
+                    <div class="rehber-kart">
+                        <div class="rehber-baslik">
+                            <i class="fa-solid fa-truck-medical"></i>
+                            <h3>Acil Durum İletişim Rehberi</h3>
+                        </div>
+                        <p class="rehber-aciklama">Hayati tehlikesi olan yaralanmalarda lütfen doğrudan yetkili birimlerle de irtibata geçin:</p>
+                        
+                        <ul class="acil-numara-listesi">
+                            <li>
+                                <div class="no-ikon"><i class="fa-solid fa-shield"></i></div>
+                                <div class="no-bilgi">
+                                    <strong>112 HAYDİ</strong>
+                                    <span>Hayvan Durum İzleme (Emniyet / Jandarma)</span>
+                                </div>
+                                <a href="tel:112" class="ara-btn"><i class="fa-solid fa-phone"></i> Ara</a>
+                            </li>
+                            <li>
+                                <div class="no-ikon"><i class="fa-solid fa-building"></i></div>
+                                <div class="no-bilgi">
+                                    <strong>153 Beyaz Masa</strong>
+                                    <span>Belediye Hayvan Barınağı & Ambulansı</span>
+                                </div>
+                                <a href="tel:153" class="ara-btn"><i class="fa-solid fa-phone"></i> Ara</a>
+                            </li>
+                            <li>
+                                <div class="no-ikon"><i class="fa-solid fa-stethoscope"></i></div>
+                                <div class="no-bilgi">
+                                    <strong>Nöbetçi Veterinerler</strong>
+                                    <span>Isparta / Yerel 7/24 Acil Klinikler</span>
+                                </div>
+                                <button type="button" class="ara-btn modal-ac-btn" id="nobetciVetBtn">Liste</button>
+                            </li>
+                        </ul>
+
+                        <div class="rehber-ipucu">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <strong>Tasma / Küpe İpucu:</strong> Hayvanın üzerinde QR kodlu küpe veya tasma görüyorsanız telefon kameranızla okutarak sağlık ve aşı geçmişine saniyeler içinde erişebilirsiniz.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTİF BİLDİRİMLER LİSTESİ -->
+            <div class="bildirimler-kapsayici">
+                <div class="bildirim-baslik-bar">
+                    <h3><i class="fa-solid fa-clipboard-list"></i> Aktif Yardım Bildirimleri & Durum Takibi</h3>
+                    <span id="bildirimSayac" class="rozet rozet-sayac">0 Bildirim</span>
+                </div>
+                <div id="bildirimSonucu" class="bildirim-listesi"></div>
+            </div>
+        </section>
+
+        <!-- MUTLU SONLAR (BAŞARI HİKAYELERİ) -->
+        <section class="mutlu-sonlar" id="mutlu-sonlar">
+            <div class="bolum-baslik">
+                <span>SEVGİ İYİLEŞTİRİR</span>
+                <h2>💖 Mutlu Sonlar & Başarı Hikayeleri</h2>
+                <p>Sizlerin desteğiyle hayata tutunan ve sıcak yuvalarına kavuşan dostlarımız.</p>
+            </div>
+
+            <div class="hikaye-grid">
+                <article class="hikaye-kart">
+                    <div class="hikaye-resim">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80" alt="Şanslı">
+                        <span class="hikaye-etiket">🏡 Yuva Buldu</span>
+                    </div>
+                    <div class="hikaye-icerik">
+                        <h3>Şanslı'nın Yeni Hayatı</h3>
+                        <p>Ayağı kırık halde yol kenarında bulunan Şanslı, platformumuzdaki bildirim sayesinde 1 saatte kliniğe ulaştırıldı. Şimdi sevgi dolu bir ailesi var!</p>
+                        <span class="tarih"><i class="fa-regular fa-calendar"></i> Şubat 2026</span>
+                    </div>
+                </article>
+
+                <article class="hikaye-kart">
+                    <div class="hikaye-resim">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Pamuk">
+                        <span class="hikaye-etiket">🩺 Tamamen İyileşti</span>
+                    </div>
+                    <div class="hikaye-icerik">
+                        <h3>Pamuk Artık Koşabiliyor</h3>
+                        <p>Göz enfeksiyonu sebebiyle görme yetisini kaybetmek üzere olan minik yavru kedi Pamuk, gönüllü veterinerlerimizin tedavisiyle sağlığına kavuştu.</p>
+                        <span class="tarih"><i class="fa-regular fa-calendar"></i> Ocak 2026</span>
+                    </div>
+                </article>
+
+                <article class="hikaye-kart">
+                    <div class="hikaye-resim">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80" alt="Bobi">
+                        <span class="hikaye-etiket">🏡 Sahiplenildi</span>
+                    </div>
+                    <div class="hikaye-icerik">
+                        <h3>Bobi'nin Bahçeli Yuvası</h3>
+                        <p>Kış soğuğunda aç ve yalnız kalan Bobi, PatiDestek üzerinden görüldü ve ertesi gün sıcak yuvasına kavuştu. Artık her gün mutlu bir şekilde kuyruk sallıyor.</p>
+                        <span class="tarih"><i class="fa-regular fa-calendar"></i> Mart 2026</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- HAKKIMIZDA BÖLÜMÜ -->
+        <section class="hakkimizda" id="hakkimizda">
+            <div class="hakkimizda-kutu">
+                <div class="hakkimizda-ikon"><i class="fa-solid fa-shield-cat"></i></div>
+                <h2>PatiDestek Hakkında</h2>
+                <p>
+                    PatiDestek; sokak hayvanlarının kayıt altına alınması, akıllı QR tasma ve kulak küpeleriyle 
+                    sağlık ve aşı geçmişlerinin şeffafça takip edilmesi, beslenme ve tedavi ihtiyaçlarının 
+                    lokasyon bazlı tespit edilmesi amacıyla geliştirilen bağımsız bir sosyal sorumluluk projesidir.
+                </p>
+                <div class="misyon-degerler">
+                    <div class="deger-ogesi">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <h4>Akıllı Takip</h4>
+                        <p>QR tasma ve küpe ile her canın dijital sağlık karnesi daima yanındadır.</p>
+                    </div>
+                    <div class="deger-ogesi">
+                        <i class="fa-solid fa-users"></i>
+                        <h4>Topluluk Gücü</h4>
+                        <p>Vatandaşlar ve gönüllüler anlık gözlem ekleyerek sokaktaki canları korur.</p>
+                    </div>
+                    <div class="deger-ogesi">
+                        <i class="fa-solid fa-bolt"></i>
+                        <h4>Hızlı Müdahale</h4>
+                        <p>Konum ve harita desteği ile acil durumlarda zamana karşı yarışıyoruz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (ALT BİLGİ) -->
+    <footer>
+        <div class="footer-icerik">
+            <div class="footer-logo">
+                🐾 PatiDestek <span>| Tüm patiler güvende olsun!</span>
+            </div>
+            <p>Bu proje sokak hayvanlarının yaşam kalitesini artırmak için sevgiyle kodlanmıştır. © 2026</p>
+            <div class="footer-linkler">
+                <a href="#anasayfa">Ana Sayfa</a>
+                <a href="#harita-bolumu">Harita</a>
+                <a href="#hayvanlar">Hayvanlar</a>
+                <a href="#yardim">Yardım</a>
+                <a href="#hakkimizda">Hakkımızda</a>
+            </div>
+        </div>
+        <button id="yukariCikBtn" class="yukari-btn" title="Başa Dön">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <!-- ==========================================================================
+         MODALLAR: QR KOD, PROFİL / SAĞLIK KARNESİ, SAHİPLENME, DÜZENLEME, ACİL
+         ========================================================================== -->
+
+    <!-- 1. QR KOD & DİJİTAL TASMA / KÜPE KİMLİK KARTI MODALI -->
+    <div id="qrModal" class="modal-arkaplan" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-kart modal-qr">
+            <div class="modal-baslik">
+                <h3><i class="fa-solid fa-qrcode"></i> Dijital Tasma / Küpe Kimliği</h3>
+                <button type="button" class="modal-kapat-btn" data-modal-kapat="qrModal" onclick="modalKapat('qrModal')" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-govde">
+                <!-- Yazdırılabilir Tasma Rozeti / Küpe Kartı -->
+                <div class="tasma-etiket-karti" id="yazdirilabilirTasmaKarti">
+                    <div class="tasma-etiket-ust">
+                        <span class="tasma-logo">🐾 PATİDESTEK KORUMASINDA</span>
+                        <span class="tasma-tur" id="qrHayvanTuru">🐶 KÖPEK</span>
+                    </div>
+                    <div class="tasma-etiket-orta">
+                        <div class="tasma-foto-alani" id="qrHayvanFotoKapsayici">
+                            <img id="qrHayvanFoto" src="" alt="Hayvan Fotoğrafı">
+                        </div>
+                        <div class="tasma-qr-alani">
+                            <div id="qrKodGorselAlani" class="qr-canvas-kapsayici"></div>
+                            <span class="tasma-tara-ipucu">KAMERAYLA TARA</span>
+                        </div>
+                    </div>
+                    <div class="tasma-etiket-alt">
+                        <h4 id="qrHayvanAdi">Pamuk</h4>
+                        <div class="tasma-kupe-no">
+                            <span>KÜPE/ÇİP NO:</span>
+                            <strong id="qrKupeNoText">TR-PATI-32-0041</strong>
+                        </div>
+                        <p class="tasma-bilgi-metni">
+                            Bu hayvan PatiDestek sistemine kayıtlıdır. Aşı, kısırlaştırma ve sağlık geçmişini görmek veya kayıp bildirmek için QR kodu okutunuz.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tasma-aksiyon-butonlari">
+                    <button type="button" class="buton birincil" onclick="yazdirQREtiket()">
+                        <i class="fa-solid fa-print"></i> Tasma Etiketini Yazdır
+                    </button>
+                    <button type="button" class="btn-arac" onclick="profilModalAc(aktifQRHayvanId)">
+                        <i class="fa-solid fa-notes-medical"></i> Dijital Profili Aç
+                    </button>
+                    <button type="button" class="btn-arac" onclick="qrKodIndir()">
+                        <i class="fa-solid fa-download"></i> QR İndir (PNG)
+                    </button>
+                    <button type="button" class="btn-arac" onclick="kopyalaQRLink()">
+                        <i class="fa-solid fa-copy"></i> Linki Kopyala
+                    </button>
+                    <button type="button" class="btn-arac" onclick="qrWhatsAppPaylas()">
+                        <i class="fa-brands fa-whatsapp"></i> Paylaş
+                    </button>
+                </div>
+
+                <div class="modal-alt-aksiyon-bar" style="margin-top: 16px;">
+                    <button type="button" class="form-buton ikincil modal-alt-kapat-btn" data-modal-kapat="qrModal" onclick="modalKapat('qrModal')" style="width: 100%;">
+                        <i class="fa-solid fa-xmark"></i> Kapat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. HAYVAN DİJİTAL PROFİLİ & SAĞLIK KARNESİ MODALI (QR İLE AÇILIR) -->
+    <div id="profilModal" class="modal-arkaplan" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-kart modal-genis">
+            <div class="modal-baslik">
+                <h3><i class="fa-solid fa-id-card-clip"></i> Dijital Sağlık Karnesi & Pati Pasaportu</h3>
+                <button type="button" class="modal-kapat-btn" data-modal-kapat="profilModal" onclick="modalKapat('profilModal')" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-govde">
+                <!-- Profil Üst Özet Kartı -->
+                <div class="profil-ozet-karti">
+                    <div class="profil-foto-kapsayici" id="profilFotoAlani">
+                        <img id="profilFotoImg" src="" alt="Hayvan">
+                    </div>
+                    <div class="profil-ozet-bilgiler">
+                        <div class="profil-baslik-satir">
+                            <h2 id="profilAd">Pamuk</h2>
+                            <span class="durum-rozet" id="profilDurumRozet">Sokak Sakini</span>
+                        </div>
+                        <div class="profil-kupe-bandi">
+                            <i class="fa-solid fa-tag"></i> <strong>Küpe / Çip No:</strong> <span id="profilKupeNo">TR-PATI-32-0041</span>
+                        </div>
+                        <div class="profil-etiketler-grid">
+                            <div class="profil-mini-rozet bg-kisir" id="profilKisirRozet">
+                                <i class="fa-solid fa-scissors"></i> <span>Kısırlaştırma: Evet</span>
+                            </div>
+                            <div class="profil-mini-rozet bg-asi" id="profilAsiRozet">
+                                <i class="fa-solid fa-syringe"></i> <span>Aşı: Tam</span>
+                            </div>
+                            <div class="profil-mini-rozet bg-saglik" id="profilSaglikRozet">
+                                <i class="fa-solid fa-heart-pulse"></i> <span>Sağlık: Sağlıklı</span>
+                            </div>
+                            <div class="profil-mini-rozet bg-konum">
+                                <i class="fa-solid fa-location-dot"></i> <span id="profilKonum">Isparta Merkez</span>
+                            </div>
+                        </div>
+                        <p class="profil-aciklama-metin" id="profilAciklama">Açıklama yükleniyor...</p>
+                    </div>
+                </div>
+
+                <!-- Vatandaş Hızlı Aksiyon Çubuğu -->
+                <div class="vatandas-aksiyon-bar">
+                    <button type="button" class="vatandas-btn acil-ihbar" onclick="profilUzerindenAcilBildir()">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 🚨 Kayıp / Tehlikede Bildir
+                    </button>
+                    <button type="button" class="vatandas-btn gozlem-btn" onclick="gozlemFormunaKaydir()">
+                        <i class="fa-solid fa-eye"></i> 👀 Gözlem Bildir
+                    </button>
+                    <button type="button" class="vatandas-btn harita-btn" id="profilHaritadaGorBtn">
+                        <i class="fa-solid fa-map-location-dot"></i> Haritada Gör
+                    </button>
+                    <button type="button" class="vatandas-btn sahiplen-btn" id="profilSahiplenBtn">
+                        <i class="fa-solid fa-heart"></i> Sahiplen
+                    </button>
+                </div>
+
+                <!-- Profil Sekmeleri (Sağlık Geçmişi vs Gözlemler) -->
+                <div class="profil-sekmeler">
+                    <button class="profil-sekme-btn aktif" data-sekme="saglikGecmisi">
+                        <i class="fa-solid fa-stethoscope"></i> Veteriner & Sağlık Geçmişi (<span id="saglikSayisi">0</span>)
+                    </button>
+                    <button class="profil-sekme-btn" data-sekme="gozlemler">
+                        <i class="fa-solid fa-comment-dots"></i> Vatandaş / Gönüllü Gözlemleri (<span id="gozlemSayisi">0</span>)
+                    </button>
+                </div>
+
+                <!-- 1. SEKME: SAĞLIK GEÇMİŞİ (VETERİNER / GÖNÜLLÜ) -->
+                <div id="sekmeSaglik" class="profil-sekme-icerik aktif">
+                    <div class="sekme-baslik-aksiyon">
+                        <h4><i class="fa-solid fa-notes-medical"></i> Aşı, Kısırlaştırma ve Tedavi Günlüğü</h4>
+                        <button type="button" class="btn-arac" onclick="toggleForm('yeniSaglikFormuKapsayici')">
+                            <i class="fa-solid fa-plus"></i> Yeni Sağlık Kaydı Ekle
+                        </button>
+                    </div>
+
+                    <!-- Yeni Sağlık Kaydı Ekleme Formu -->
+                    <div id="yeniSaglikFormuKapsayici" class="mini-kayit-formu" style="display: none;">
+                        <h5>🩺 Yetkili Veteriner / Gönüllü Müdahalesi Ekle</h5>
+                        <form id="yeniSaglikFormu">
+                            <input type="hidden" id="saglikHayvanId">
+                            <div class="form-grid">
+                                <div class="form-grup">
+                                    <label for="saglikIslemTuru">İşlem Türü</label>
+                                    <select id="saglikIslemTuru" required>
+                                        <option value="Aşı">💉 Aşı (Kuduz / Karma)</option>
+                                        <option value="Kısırlaştırma">✂️ Kısırlaştırma Operasyonu</option>
+                                        <option value="İç/Dış Parazit">💊 İç/Dış Parazit Tedavisi</option>
+                                        <option value="Yara & Cerrahi">🩹 Yara / Cerrahi Müdahale</option>
+                                        <option value="Rutin Besleme">🥣 Besleme & Vitamin Desteği</option>
+                                        <option value="Genel Kontrol">🩺 Genel Muayene & Kontrol</option>
+                                    </select>
+                                </div>
+                                <div class="form-grup">
+                                    <label for="saglikTarih">Tarih</label>
+                                    <input type="date" id="saglikTarih" required>
+                                </div>
+                                <div class="form-grup">
+                                    <label for="saglikYetkili">Uygulayan Veteriner / Gönüllü</label>
+                                    <input type="text" id="saglikYetkili" placeholder="Örn: Dr. Selim / Isparta Hayvan Hastanesi" required>
+                                </div>
+                                <div class="form-grup">
+                                    <label for="saglikAciklama">Uygulanan Tedavi / İlaç / Not</label>
+                                    <input type="text" id="saglikAciklama" placeholder="Örn: Yıllık kuduz aşısı yapıldı, karnesine işlendi." required>
+                                </div>
+                            </div>
+                            <div class="form-buton-satiri">
+                                <button type="submit" class="form-buton ana-buton" style="margin: 0; width: auto; padding: 10px 20px;">
+                                    <i class="fa-solid fa-check"></i> Sağlık Geçmişine Kaydet
+                                </button>
+                                <button type="button" class="btn-arac" onclick="toggleForm('yeniSaglikFormuKapsayici')">İptal</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sağlık Zaman Tüneli -->
+                    <div id="saglikZamanTuneli" class="zaman-tuneli"></div>
+                </div>
+
+                <!-- 2. SEKME: GÖZLEMLER (VATANDAŞLAR) -->
+                <div id="sekmeGozlem" class="profil-sekme-icerik" style="display: none;">
+                    <div class="sekme-baslik-aksiyon">
+                        <h4><i class="fa-solid fa-comments"></i> Vatandaşların Sokaktaki Gözlemleri</h4>
+                        <button type="button" class="btn-arac" onclick="toggleForm('yeniGozlemFormuKapsayici')">
+                            <i class="fa-solid fa-plus"></i> Gözlem Ekle
+                        </button>
+                    </div>
+
+                    <!-- Yeni Gözlem Ekleme Formu -->
+                    <div id="yeniGozlemFormuKapsayici" class="mini-kayit-formu" style="display: none;">
+                        <h5>👀 Hayvanı Nerede Gördünüz? Durumu Nasıldı?</h5>
+                        <form id="yeniGozlemFormu">
+                            <input type="hidden" id="gozlemHayvanId">
+                            <div class="form-grid">
+                                <div class="form-grup">
+                                    <label for="gozlemYapan">Adınız / Rumuz</label>
+                                    <input type="text" id="gozlemYapan" placeholder="Örn: Ayşe Gönüllü" required>
+                                </div>
+                                <div class="form-grup">
+                                    <label for="gozlemKonum">Görüldüğü Yer</label>
+                                    <input type="text" id="gozlemKonum" placeholder="Örn: Meydan Parkı bankları yanında" required>
+                                </div>
+                            </div>
+                            <div class="form-grup">
+                                <label for="gozlemNotu">Gözlem Notunuz</label>
+                                <textarea id="gozlemNotu" rows="2" placeholder="Örn: Mama yiyordu, uysaldı. Herhangi bir yarası görünmüyordu." required></textarea>
+                            </div>
+                            <div class="form-buton-satiri">
+                                <button type="submit" class="form-buton ana-buton" style="margin: 0; width: auto; padding: 10px 20px;">
+                                    <i class="fa-solid fa-paper-plane"></i> Gözlemi Yayınla
+                                </button>
+                                <button type="button" class="btn-arac" onclick="toggleForm('yeniGozlemFormuKapsayici')">İptal</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Gözlemler Zaman Tüneli -->
+                    <div id="gozlemlerZamanTuneli" class="zaman-tuneli"></div>
+                </div>
+
+                <!-- Profil Alt Kapatma & Yazdırma Çubuğu -->
+                <div class="modal-alt-aksiyon-bar" style="display: flex; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--kenarlik);">
+                    <button type="button" class="btn-arac" onclick="window.print()" style="flex: 1;">
+                        <i class="fa-solid fa-print"></i> Sağlık Karnesini Yazdır
+                    </button>
+                    <button type="button" class="form-buton ikincil modal-alt-kapat-btn" data-modal-kapat="profilModal" onclick="modalKapat('profilModal')" style="margin: 0; flex: 1;">
+                        <i class="fa-solid fa-xmark"></i> Pencereyi Kapat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SAHİPLENME VE İLETİŞİM MODALI -->
+    <div id="sahiplenModal" class="modal-arkaplan" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-kart">
+            <div class="modal-baslik">
+                <h3><i class="fa-solid fa-heart"></i> <span id="sahiplenHayvanAdi">Pamuk</span> için Başvuru Yap</h3>
+                <button type="button" class="modal-kapat-btn" data-modal-kapat="sahiplenModal" onclick="modalKapat('sahiplenModal')" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-govde">
+                <p>Bu canımıza sıcak bir yuva açmak veya geçici koruyucu aile olmak istediğiniz için teşekkür ederiz! Lütfen iletişim bilgilerinizi giriniz:</p>
+                <form id="sahiplenForm">
+                    <input type="hidden" id="sahiplenHayvanId">
+                    <div class="form-grup">
+                        <label for="basvuranAd"><i class="fa-solid fa-user"></i> Adınız Soyadınız</label>
+                        <input type="text" id="basvuranAd" placeholder="Örn: Ayşe Yılmaz" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="basvuranTel"><i class="fa-solid fa-phone"></i> Telefon Numaranız</label>
+                        <input type="tel" id="basvuranTel" placeholder="05xx xxx xx xx" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="basvuranMesaj"><i class="fa-solid fa-comment"></i> Kendinizi ve Ev Koşullarınızı Tanıtın</label>
+                        <textarea id="basvuranMesaj" rows="3" placeholder="Daha önce evcil hayvan baktınız mı? Eviniz müsait mi?"></textarea>
+                    </div>
+                    <div class="form-buton-satiri" style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="submit" class="form-buton ana-buton" style="margin: 0; flex: 1;">
+                            <i class="fa-solid fa-paper-plane"></i> Başvurumu İlet
+                        </button>
+                        <button type="button" class="btn-arac modal-alt-kapat-btn" data-modal-kapat="sahiplenModal" onclick="modalKapat('sahiplenModal')">
+                            <i class="fa-solid fa-xmark"></i> İptal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. DÜZENLEME MODALI -->
+    <div id="duzenleModal" class="modal-arkaplan" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-kart modal-genis">
+            <div class="modal-baslik">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Hayvan & Küpe Bilgilerini Düzenle</h3>
+                <button type="button" class="modal-kapat-btn" data-modal-kapat="duzenleModal" onclick="modalKapat('duzenleModal')" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-govde">
+                <form id="duzenleForm">
+                    <input type="hidden" id="duzenleHayvanId">
+                    <div class="form-grid">
+                        <div class="form-grup">
+                            <label for="duzenleAd">Hayvan Adı</label>
+                            <input type="text" id="duzenleAd" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="duzenleTur">Türü</label>
+                            <select id="duzenleTur" required>
+                                <option value="Kedi">Kedi</option>
+                                <option value="Köpek">Köpek</option>
+                                <option value="Kuş">Kuş</option>
+                                <option value="Diğer">Diğer</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="duzenleKupeNo">Küpe / Çip No</label>
+                            <input type="text" id="duzenleKupeNo" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="duzenleRenk">Rengi</label>
+                            <input type="text" id="duzenleRenk" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="duzenleKisir">Kısırlaştırma Durumu</label>
+                            <select id="duzenleKisir" required>
+                                <option value="Evet (Kısırlaştırıldı)">✅ Evet (Kısırlaştırıldı)</option>
+                                <option value="Hayır (Kısırlaştırılmadı)">❌ Hayır (Kısırlaştırılmadı)</option>
+                                <option value="Bilinmiyor">❓ Bilinmiyor</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="duzenleAsi">Aşı Durumu</label>
+                            <select id="duzenleAsi" required>
+                                <option value="Aşıları Tam">💉 Aşıları Tam</option>
+                                <option value="Eksik Aşıları Var">⚠️ Eksik Aşıları Var</option>
+                                <option value="Aşılanmadı">❌ Aşılanmadı</option>
+                                <option value="Bilinmiyor">❓ Bilinmiyor</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="duzenleSaglik">Sağlık Durumu</label>
+                            <select id="duzenleSaglik" required>
+                                <option value="Sağlıklı & Neşeli">🟢 Sağlıklı & Neşeli</option>
+                                <option value="Tedavi Görüyor">🟡 Tedavi Görüyor</option>
+                                <option value="Engelli / Özel İlgi">🟣 Engelli / Özel İlgi</option>
+                                <option value="Yaşlı / Hassas">⚪ Yaşlı / Hassas</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="duzenleDurum">Durumu</label>
+                            <select id="duzenleDurum" required>
+                                <option value="Sokak Sakini">🔵 Sokak Sakini</option>
+                                <option value="Sahiplendirilmeyi Bekliyor">🟢 Yuva Arayan</option>
+                                <option value="Acil Tedavi">🔴 Acil Tedavi</option>
+                                <option value="Kayıp Aranıyor">🟡 Kayıp Aranıyor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grup">
+                        <label for="duzenleKonum">Bulunduğu Konum</label>
+                        <input type="text" id="duzenleKonum" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="duzenleAciklama">Açıklama</label>
+                        <textarea id="duzenleAciklama" rows="2"></textarea>
+                    </div>
+                    <div class="form-buton-satiri" style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="submit" class="form-buton ana-buton" style="margin: 0; flex: 1;">
+                            <i class="fa-solid fa-floppy-disk"></i> Değişiklikleri Kaydet
+                        </button>
+                        <button type="button" class="btn-arac modal-alt-kapat-btn" data-modal-kapat="duzenleModal" onclick="modalKapat('duzenleModal')">
+                            <i class="fa-solid fa-xmark"></i> İptal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ACİL REHBER DETAY MODALI -->
+    <div id="acilRehberModal" class="modal-arkaplan" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="acilRehberBaslik">
+        <div class="modal-kart modal-genis">
+            <div class="modal-baslik">
+                <h3 id="acilRehberBaslik"><i class="fa-solid fa-stethoscope"></i> Nöbetçi Klinik & Destek Rehberi</h3>
+                <button type="button" class="modal-kapat-btn" data-modal-kapat="acilRehberModal" onclick="modalKapat('acilRehberModal')" aria-label="Kapat">&times;</button>
+            </div>
+            <div class="modal-govde">
+                <p class="rehber-intro">
+                    Acil yaralanma, trafik kazası veya zehirlenme durumlarında aşağıdaki doğrudan arama butonlarıyla yetkili birimlere ve 7/24 nöbetçi veteriner kliniklerine anında ulaşabilirsiniz:
+                </p>
+
+                <!-- 1. RESMİ ACİL ÇAĞRI HATLARI -->
+                <div class="rehber-kartlar-grid">
+                    <div class="acil-arama-karti haydi-kart">
+                        <div class="acil-kart-sol">
+                            <div class="acil-ikon-daire bg-haydi"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h4>112 - HAYDİ (Polis & Jandarma)</h4>
+                                <p>Hayvana şiddet, eziyet, zehirleme veya acil tehlike anında güvenlik güçlerine doğrudan ihbar.</p>
+                            </div>
+                        </div>
+                        <a href="tel:112" class="modal-aksiyon-btn acil-ara-btn" title="112 HAYDİ İhbar Hattını Ara">
+                            <i class="fa-solid fa-phone-volume"></i> Hemen Ara (112)
+                        </a>
+                    </div>
+
+                    <div class="acil-arama-karti belediye-kart">
+                        <div class="acil-kart-sol">
+                            <div class="acil-ikon-daire bg-ambulans"><i class="fa-solid fa-truck-medical"></i></div>
+                            <div>
+                                <h4>153 - Belediye Hayvan Ambulansı</h4>
+                                <p>Cadde ve sokaklardaki yaralı, sahipsiz hayvanlar için 7/24 ücretsiz belediye veteriner ambulansı.</p>
+                            </div>
+                        </div>
+                        <a href="tel:153" class="modal-aksiyon-btn belediye-ara-btn" title="153 Belediye Ambulansını Ara">
+                            <i class="fa-solid fa-phone-volume"></i> Hemen Ara (153)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. 7/24 NÖBETÇİ VETERİNER KLİNİKLERİ -->
+                <div class="nobetci-klinikler-bolumu">
+                    <div class="nobetci-baslik-satir">
+                        <h4><i class="fa-solid fa-hospital"></i> 7/24 Nöbetçi Veteriner Klinikleri & Acil Servisler</h4>
+                        <span class="canli-durum-rozet"><span class="canli-nokta-yanip-sonen"></span> 3 Klinik Nöbetçi</span>
+                    </div>
+
+                    <div class="nobetci-liste-grid">
+                        <div class="klinik-kart">
+                            <div class="klinik-bilgi">
+                                <div class="klinik-isim-satir">
+                                    <strong>Isparta 7/24 Acil Hayvan Hastanesi</strong>
+                                    <span class="klinik-rozet acik">🟢 Nöbetçi & Açık</span>
+                                </div>
+                                <p><i class="fa-solid fa-location-dot"></i> Kafeler Cad. No:14, Isparta Merkez</p>
+                                <span class="klinik-saat"><i class="fa-regular fa-clock"></i> 7 Gün 24 Saat Kesintisiz Acil Müdahale</span>
+                            </div>
+                            <div class="klinik-aksiyonlar">
+                                <a href="tel:02462118000" class="btn-klinik-ara"><i class="fa-solid fa-phone"></i> 0246 211 80 00</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Isparta+Hayvan+Hastanesi" target="_blank" rel="noopener" class="btn-klinik-harita"><i class="fa-solid fa-location-arrow"></i> Yol Tarifi</a>
+                            </div>
+                        </div>
+
+                        <div class="klinik-kart">
+                            <div class="klinik-bilgi">
+                                <div class="klinik-isim-satir">
+                                    <strong>Pati & Can Acil Veteriner Kliniği</strong>
+                                    <span class="klinik-rozet acik">🟢 Nöbetçi & Açık</span>
+                                </div>
+                                <p><i class="fa-solid fa-location-dot"></i> Iyaş Park AVM Çevresi, Bahçelievler Mah.</p>
+                                <span class="klinik-saat"><i class="fa-regular fa-clock"></i> Gece Acil Nöbetçi Hekim Mevcut</span>
+                            </div>
+                            <div class="klinik-aksiyonlar">
+                                <a href="tel:02462241515" class="btn-klinik-ara"><i class="fa-solid fa-phone"></i> 0246 224 15 15</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Isparta+Veteriner+Klinigi" target="_blank" rel="noopener" class="btn-klinik-harita"><i class="fa-solid fa-location-arrow"></i> Yol Tarifi</a>
+                            </div>
+                        </div>
+
+                        <div class="klinik-kart">
+                            <div class="klinik-bilgi">
+                                <div class="klinik-isim-satir">
+                                    <strong>Dostlar Nöbetçi Veteriner Hizmeti</strong>
+                                    <span class="klinik-rozet acik">🟢 Nöbetçi & Açık</span>
+                                </div>
+                                <p><i class="fa-solid fa-location-dot"></i> Sanayi Mah. 102. Cadde No:8</p>
+                                <span class="klinik-saat"><i class="fa-regular fa-clock"></i> Cerrahi ve Travma Acil Servisi</span>
+                            </div>
+                            <div class="klinik-aksiyonlar">
+                                <a href="tel:02462324422" class="btn-klinik-ara"><i class="fa-solid fa-phone"></i> 0246 232 44 22</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Isparta+Sanayi+Veteriner" target="_blank" rel="noopener" class="btn-klinik-harita"><i class="fa-solid fa-location-arrow"></i> Yol Tarifi</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HIZLI QR KÜPE & PASAPORT SORGULAMA -->
+                <div class="hizli-kupe-sorgu-kapsayici">
+                    <div class="hizli-sorgu-baslik">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <div>
+                            <h4>Sokaktaki Hayvanın Küpe No'su ile Pasaportunu Sorgulayın</h4>
+                            <p>Tasma veya kulak küpesindeki numarayı girerek aşı ve tedavi geçmişini hemen açabilirsiniz:</p>
+                        </div>
+                    </div>
+                    <div class="hizli-sorgu-formu">
+                        <input type="text" id="hizliKupeInput" placeholder="Örn: TR-PATI-32-0041 veya hayvan adı (Pamuk, Duman)...">
+                        <button type="button" class="btn-hizli-sorgula" onclick="hizliKupeSorgula()">
+                            <i class="fa-solid fa-magnifying-glass"></i> Karnesini Aç
+                        </button>
+                    </div>
+                    <div class="ornek-kupe-etiketleri">
+                        <span>Hızlı Deneyin:</span>
+                        <button type="button" class="kupe-etiket-btn" onclick="hizliKupeDene('TR-PATI-32-0041')">Pamuk (TR-PATI-32-0041)</button>
+                        <button type="button" class="kupe-etiket-btn" onclick="hizliKupeDene('TR-PATI-32-0042')">Duman (TR-PATI-32-0042)</button>
+                        <button type="button" class="kupe-etiket-btn" onclick="hizliKupeDene('TR-PATI-32-0018')">Karabaş (TR-PATI-32-0018)</button>
+                    </div>
+                </div>
+
+                <!-- 4. MODAL ALT KAPATMA BUTONU -->
+                <div class="modal-alt-aksiyon-bar" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--kenarlik);">
+                    <button type="button" class="form-buton ana-buton modal-alt-kapat-btn" data-modal-kapat="acilRehberModal" onclick="modalKapat('acilRehberModal')" style="width: 100%;">
+                        <i class="fa-solid fa-xmark"></i> Rehberi Kapat ve Sayfaya Dön
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST (MODERN BİLDİRİM) KAPSAYICI -->
+    <div id="toastContainer" class="toast-kapsayici"></div>
+
+    <!-- JS KÜTÜPHANELERİ VE ANA SCRİPT -->
+    <!-- QRCode.js Kütüphanesi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Leaflet Harita Kütüphanesi -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Ana Script -->
+    <script src="script.js"></script>
+</body>
+</html>

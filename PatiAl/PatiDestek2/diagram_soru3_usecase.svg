@@ -1,0 +1,119 @@
+<svg viewBox="0 0 740 830" xmlns="http://www.w3.org/2000/svg">
+    <!-- SİSTEM SINIRI (BOUNDARY) -->
+    <rect x="155" y="10" width="430" height="810" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" />
+    <text x="370" y="32" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif" letter-spacing="1">
+        PATİDESTEK SİSTEM SINIRI (SYSTEM BOUNDARY)
+    </text>
+
+    <!-- SOL AKTÖR 1: VATANDAŞ -->
+    <g transform="translate(15, 115)">
+        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Vatandaş /</text>
+        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">Hayvansever</text>
+    </g>
+
+    <!-- SOL AKTÖR 2: GÖNÜLLÜ -->
+    <g transform="translate(15, 495)">
+        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Kayıtlı Gönüllü</text>
+        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Mahalle Sakini</text>
+    </g>
+
+    <!-- SAĞ AKTÖR 3: VETERİNER -->
+    <g transform="translate(635, 115)">
+        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Veteriner Hekim</text>
+        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Klinik Yetkilisi</text>
+    </g>
+
+    <!-- SAĞ AKTÖR 4: YÖNETİCİ -->
+    <g transform="translate(635, 495)">
+        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Sistem Yöneticisi</text>
+        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Belediye Barınak</text>
+    </g>
+
+    <!-- USE CASES -->
+    <!-- UC-1: QR Okutma -->
+    <ellipse cx="370" cy="70" rx="135" ry="22" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="370" y="74" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-1: Akıllı QR Küpe/Tasma Okutma</text>
+
+    <!-- UC-2: Sağlık Karnesi -->
+    <ellipse cx="370" cy="135" rx="145" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="370" y="139" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-2: Dijital Sağlık Karnesi Görüntüleme</text>
+
+    <!-- UC-3: Canlı Gözlem -->
+    <ellipse cx="370" cy="205" rx="140" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="370" y="209" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-3: Canlı Gözlem &amp; Konum Ekleme</text>
+
+    <!-- UC-4: Acil İhbar Açma -->
+    <ellipse cx="370" cy="275" rx="145" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+    <text x="370" y="279" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-4: Acil Yardım &amp; İhbar Talebi Açma</text>
+
+    <!-- UC-5: Harita Takip -->
+    <ellipse cx="370" cy="345" rx="150" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="370" y="349" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-5: Harita Üzerinde Arama ve Filtreleme</text>
+
+    <!-- UC-6: Sahiplenme -->
+    <ellipse cx="370" cy="415" rx="140" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="370" y="419" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-6: Yuva Arayan Canı Sahiplenme</text>
+
+    <!-- UC-7: Yeni Hayvan Kaydı -->
+    <ellipse cx="370" cy="490" rx="145" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+    <text x="370" y="494" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-7: Yeni Hayvan Kaydı &amp; Küpe No Üretme</text>
+
+    <!-- UC-7 Include -->
+    <ellipse cx="370" cy="560" rx="120" ry="19" fill="#ffffff" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3" />
+    <text x="370" y="564" font-size="10" font-style="italic" text-anchor="middle" font-family="'Times New Roman', serif">&lt;&lt;include&gt;&gt; Dinamik QR Kod Basımı</text>
+    <line x1="370" y1="515" x2="370" y2="541" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3" />
+
+    <!-- UC-8: Tedavi / Aşı Girişi -->
+    <ellipse cx="370" cy="625" rx="145" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+    <text x="370" y="629" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-8: Aşı, Kısırlaştırma &amp; Tedavi Girişi</text>
+
+    <!-- UC-9: Acil İhbar Yönetimi -->
+    <ellipse cx="370" cy="695" rx="140" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="370" y="699" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-9: Acil İhbar Durumunu Yönet ("Yolda")</text>
+
+    <!-- UC-10: JSON Yedekleme -->
+    <ellipse cx="370" cy="765" rx="135" ry="22" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="370" y="769" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-10: JSON Veri İçe / Dışa Aktarma</text>
+
+    <!-- İLİŞKİ ÇİZGİLERİ -->
+    <line x1="75" y1="155" x2="240" y2="70" stroke="#000000" stroke-width="1.3" />
+    <line x1="75" y1="155" x2="228" y2="135" stroke="#000000" stroke-width="1.3" />
+    <line x1="75" y1="155" x2="235" y2="205" stroke="#000000" stroke-width="1.3" />
+    <line x1="75" y1="155" x2="230" y2="275" stroke="#000000" stroke-width="1.4" />
+    <line x1="75" y1="155" x2="225" y2="345" stroke="#000000" stroke-width="1.3" />
+    <line x1="75" y1="155" x2="235" y2="415" stroke="#000000" stroke-width="1.3" />
+
+    <line x1="75" y1="535" x2="235" y2="205" stroke="#000000" stroke-width="1.3" />
+    <line x1="75" y1="535" x2="230" y2="490" stroke="#000000" stroke-width="1.3" />
+    <line x1="75" y1="535" x2="235" y2="695" stroke="#000000" stroke-width="1.3" />
+    <line x1="75" y1="535" x2="225" y2="345" stroke="#000000" stroke-width="1.3" />
+
+    <line x1="640" y1="155" x2="510" y2="135" stroke="#000000" stroke-width="1.3" />
+    <line x1="640" y1="155" x2="510" y2="490" stroke="#000000" stroke-width="1.3" />
+    <line x1="640" y1="155" x2="510" y2="625" stroke="#000000" stroke-width="1.5" />
+    <line x1="640" y1="155" x2="505" y2="695" stroke="#000000" stroke-width="1.3" />
+
+    <line x1="640" y1="535" x2="510" y2="490" stroke="#000000" stroke-width="1.3" />
+    <line x1="640" y1="535" x2="505" y2="695" stroke="#000000" stroke-width="1.3" />
+    <line x1="640" y1="535" x2="500" y2="765" stroke="#000000" stroke-width="1.5" />
+</svg>

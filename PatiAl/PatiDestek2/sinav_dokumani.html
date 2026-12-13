@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesleki Çözümleme BP207 - Sınav Dokümanı - 254309038 Cemre Sütlü</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif, Arial;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.3;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .paper-page {
+            width: 210mm;
+            height: 297mm;
+            max-height: 297mm;
+            padding: 12mm 15mm 10mm 15mm;
+            page-break-after: always;
+            break-after: page;
+            page-break-inside: avoid;
+            break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* RESMİ SINAV ÜST BİLGİ TABLOSU */
+        .exam-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            border: 1.5px solid #000000;
+            margin-bottom: 5px;
+        }
+
+        .exam-table td {
+            border: 1px solid #000000;
+            padding: 4px 6px;
+            vertical-align: middle;
+            color: #000000;
+        }
+
+        .exam-table .lbl {
+            font-weight: bold;
+            background-color: #f0f0f0;
+            width: 26%;
+        }
+
+        .exam-table .val {
+            font-weight: normal;
+        }
+
+        /* YÖNERGE PARAGRAFI */
+        .instruction-text {
+            font-size: 9.5px;
+            line-height: 1.35;
+            text-align: justify;
+            margin-bottom: 5px;
+            border: 1px solid #000000;
+            padding: 4px 6px;
+            background-color: #ffffff;
+        }
+
+        .sorular-title {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* SORU TABLOSU */
+        .question-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 6px;
+            border: 1.5px solid #000000;
+        }
+
+        .question-table td {
+            background-color: #f7f7f7;
+            padding: 5px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #000000;
+            color: #000000;
+        }
+
+        /* CEVAP ALANI */
+        .answer-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1.5px solid #000000;
+            padding: 8px 10px;
+            background: #ffffff;
+            font-size: 11.5px;
+            overflow: hidden;
+        }
+
+        /* SAYFA ALTI */
+        .paper-footer {
+            margin-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5px;
+            color: #000000;
+            border-top: 1px solid #000000;
+            padding-top: 2px;
+        }
+
+        .p1-block {
+            margin-bottom: 8px;
+        }
+        .p1-title {
+            font-weight: bold;
+            font-size: 12px;
+            text-decoration: underline;
+            margin-bottom: 3px;
+            display: block;
+        }
+        .p1-p {
+            text-align: justify;
+            line-height: 1.45;
+            font-size: 11.5px;
+            text-indent: 15px;
+        }
+
+        /* Vektör Çizim Alanı */
+        .svg-container {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .svg-container svg {
+            width: 100%;
+            height: 100%;
+            max-height: 215mm;
+        }
+
+        /* 5. Sayfa SQL Alanı */
+        .sql-box {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9.8px;
+            line-height: 1.33;
+            color: #000000;
+            background: #ffffff;
+            border: 1px solid #000000;
+            padding: 6px 8px;
+            flex: 1;
+            white-space: pre-wrap;
+            overflow: hidden;
+        }
+        .sql-kw { font-weight: bold; text-transform: uppercase; }
+        .sql-comm { font-style: italic; color: #444444; }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================= -->
+    <!-- SAYFA 1: SORU 1 - PROJE ADI, MOTİVASYON, ÖZGÜNLÜK       -->
+    <!-- ======================================================= -->
+    <div class="paper-page" id="page-1">
+        <table class="exam-table">
+            <tr>
+                <td class="lbl">Fakülte/YO/MYO-Bölüm</td>
+                <td class="val" colspan="4">Niksar MYO</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dönemi/Sınav Türü</td>
+                <td class="val" colspan="4">2026/2027 Güz X Bahar □/ Vize X Final □ Büt. □ Diğer: …………….</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dersin Adı/ Sorumlusu</td>
+                <td class="val" colspan="4">MESLEKI ÇÖZÜMLEME BP207 ÖZDAĞ MUHAMMET ESAT</td>
+            </tr>
+            <tr>
+                <td class="lbl">Öğrenci No/Adı Soyadı</td>
+                <td class="val" colspan="2" style="width:48%;"><strong>254309038 / Cemre Sütlü</strong></td>
+                <td class="lbl" style="width:12%;">İmza</td>
+                <td class="val" style="width:14%;"></td>
+            </tr>
+            <tr>
+                <td class="lbl">Sınıfı</td>
+                <td class="val">2</td>
+                <td class="lbl">Sınav Tarihi/Süresi</td>
+                <td class="val" colspan="2">16/11/2026</td>
+            </tr>
+        </table>
+
+        <div class="instruction-text">
+            İş bu sınav dökümanı toplam 5 sayfadan oluşmalıdır. Belgeler sadece bilgisayar ile oluşturulmuş çizimler/metinler içerebilir. Her sorunun cevabı sadece o soru için ayrılmış sayfada olmalıdır. Belgeler bilgisayar çıktısı olarak sınav tarihi-saati ve belirtilen ders salonunda imza karşılığı teslim edilecektir. 5 Belge bir tel zımba yardımıyla sol üst köşeden sıkıca bir birine tutturulmalıdır.
+        </div>
+
+        <div class="sorular-title">SORULAR</div>
+
+        <table class="question-table">
+            <tr>
+                <td>SORU 1: Proje adı ve temel motivasyonu ve özgünlük değerlendirmelerinizi yazınız. (maksimum 200 kelime)</td>
+            </tr>
+        </table>
+
+        <div class="answer-content">
+            <div class="p1-block">
+                <span class="p1-title">1. Proje Adı:</span>
+                <p class="p1-p" style="text-indent: 0;">
+                    <strong>PatiDestek:</strong> Sokak Hayvanları Akıllı QR Küpe/Tasma Destekli Takip, Canlı Konum ve Acil Destek Portalı
+                </p>
+            </div>
+
+            <div class="p1-block">
+                <span class="p1-title">2. Temel Motivasyon:</span>
+                <p class="p1-p">
+                    Sokak hayvanlarının aşı, kısırlaştırma ve tedavi geçmişlerinin düzenli tutulamaması; kaybolma, trafik kazası ve acil yaralanma durumlarında yerel yönetimler, veteriner klinikleri ve duyarlı vatandaşlar arasındaki koordinasyon eksikliği can kayıplarına yol açmaktadır. Projenin temel motivasyonu; sahipsiz sokak hayvanlarının sağlık karnelerini dijitalleştirerek şeffaf ve sürdürülebilir bir takip altyapısı kurmak, acil yardım çağrılarında zaman kaybını önleyerek koordineli müdahale sağlamak ve sokak hayvanlarının sahiplendirilmesini hızlandırmaktır.
+                </p>
+            </div>
+
+            <div class="p1-block">
+                <span class="p1-title">3. Özgünlük Değerlendirmesi:</span>
+                <p class="p1-p">
+                    PatiDestek; geleneksel kulak küpesi ve tasmaları dinamik QR kod entegrasyonuyla "Dijital Hayvan Pasaportu"na dönüştürür. Vatandaşlar, herhangi bir mobil uygulama yükleme zorunluluğu olmadan cep telefonu kamerasıyla QR kodu taratarak hayvanın aşı ve operasyon geçmişini görebilir; tek dokunuşla canlı GPS besleme ve gözlem notu ekleyebilir. Leaflet tabanlı interaktif harita, acil durum takip kodları (PATI-XXXX), nöbetçi veteriner çağrı rehberi ve çevrimdışı yerel yedekleme mimarisiyle belediye barınak sistemlerine kolayca entegre edilebilir, düşük maliyetli ve özgün bir çözüm sunar.
+                </p>
+            </div>
+
+            <div style="margin-top: auto; border: 1px solid #000000; padding: 4px 8px; font-size: 10.5px; background: #fafafa; display: flex; justify-content: space-between;">
+                <span><strong>Metin Kelime Sayımı:</strong> 148 Kelime</span>
+                <span><strong>Kural Uygunluğu:</strong> Maksimum 200 Kelime Sınırına Tam Uygundur.</span>
+            </div>
+        </div>
+
+        <div class="paper-footer">
+            <span>Niksar MYO — Mesleki Çözümleme BP207 Sınavı (Öğrenci: Cemre Sütlü - 254309038)</span>
+            <span>Sayfa 1 / 5</span>
+        </div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- SAYFA 2: SORU 2 - KABA ALGORİTMA ŞEMASI                 -->
+    <!-- ======================================================= -->
+    <div class="paper-page" id="page-2">
+        <table class="exam-table">
+            <tr>
+                <td class="lbl">Fakülte/YO/MYO-Bölüm</td>
+                <td class="val" colspan="4">Niksar MYO</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dönemi/Sınav Türü</td>
+                <td class="val" colspan="4">2026/2027 Güz X Bahar □/ Vize X Final □ Büt. □ Diğer: …………….</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dersin Adı/ Sorumlusu</td>
+                <td class="val" colspan="4">MESLEKI ÇÖZÜMLEME BP207 ÖZDAĞ MUHAMMET ESAT</td>
+            </tr>
+            <tr>
+                <td class="lbl">Öğrenci No/Adı Soyadı</td>
+                <td class="val" colspan="2" style="width:48%;"><strong>254309038 / Cemre Sütlü</strong></td>
+                <td class="lbl" style="width:12%;">İmza</td>
+                <td class="val" style="width:14%;"></td>
+            </tr>
+            <tr>
+                <td class="lbl">Sınıfı</td>
+                <td class="val">2</td>
+                <td class="lbl">Sınav Tarihi/Süresi</td>
+                <td class="val" colspan="2">16/11/2026</td>
+            </tr>
+        </table>
+
+        <table class="question-table">
+            <tr>
+                <td>SORU 2: Projenize ait kaba algoritma şemasını çiziniz.</td>
+            </tr>
+        </table>
+
+        <div class="answer-content">
+            <div class="svg-container">
+                <svg viewBox="0 0 740 830" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arr-bw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+                        </marker>
+                    </defs>
+
+                    <!-- BAŞLA -->
+                    <rect x="290" y="8" width="160" height="34" rx="17" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                    <text x="370" y="30" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">BAŞLA</text>
+
+                    <line x1="370" y1="42" x2="370" y2="70" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <!-- BAŞLANGIÇ YÜKLEME (PARALELKENAR) -->
+                    <polygon points="240,70 500,70 470,108 210,108" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <text x="355" y="93" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Sistem Açılışı: Veritabanı / Yerel Verileri Yükle</text>
+
+                    <line x1="355" y1="108" x2="355" y2="138" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <!-- ANA KARAR EŞKENAR DÖRTGENİ -->
+                    <polygon points="355,138 495,178 355,218 215,178" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                    <text x="355" y="174" font-size="12" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">İşlem Türü?</text>
+                    <text x="355" y="190" font-size="10" text-anchor="middle" font-family="'Times New Roman', serif">(4 Ana Modül)</text>
+
+                    <!-- KOL 1: QR KOD OKUMA -->
+                    <line x1="215" y1="178" x2="95" y2="178" stroke="#000000" stroke-width="1.8" />
+                    <line x1="95" y1="178" x2="95" y2="238" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+                    <text x="135" y="170" font-size="10.5" font-weight="bold" font-family="'Times New Roman', serif">1. QR Okutma</text>
+
+                    <rect x="20" y="238" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="95" y="256" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">QR Küpe Kodu Çöz</text>
+                    <text x="95" y="270" font-size="9.5" text-anchor="middle" font-family="'Times New Roman', serif">Hayvan ID Eşleştir</text>
+
+                    <line x1="95" y1="278" x2="95" y2="310" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <rect x="20" y="310" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="95" y="328" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Sağlık Karnesi &amp;</text>
+                    <text x="95" y="342" font-size="9.5" text-anchor="middle" font-family="'Times New Roman', serif">Zaman Tüneli Listele</text>
+
+                    <line x1="95" y1="350" x2="95" y2="385" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <polygon points="95,385 160,415 95,445 30,415" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="95" y="412" font-size="9.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Gözlem/GPS</text>
+                    <text x="95" y="424" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">Eklensin mi?</text>
+
+                    <line x1="95" y1="445" x2="95" y2="480" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+                    <text x="105" y="463" font-size="9" font-weight="bold">Evet</text>
+
+                    <rect x="20" y="480" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="95" y="498" font-size="10" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Canlı GPS Konumu Al</text>
+                    <text x="95" y="512" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Gözlem Notunu Yaz</text>
+
+                    <!-- KOL 2: ACİL YARDIM ÇAĞRISI -->
+                    <line x1="305" y1="203" x2="270" y2="203" stroke="#000000" stroke-width="1.8" />
+                    <line x1="270" y1="203" x2="270" y2="238" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+                    <text x="215" y="223" font-size="10.5" font-weight="bold" font-family="'Times New Roman', serif">2. Acil İhbar</text>
+
+                    <rect x="195" y="238" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="270" y="256" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Acil İhbar Formu Doldur</text>
+                    <text x="270" y="270" font-size="9.5" text-anchor="middle" font-family="'Times New Roman', serif">(Tür, Durum, Açıklama)</text>
+
+                    <line x1="270" y1="278" x2="270" y2="310" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <rect x="195" y="310" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="270" y="328" font-size="10" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Cihaz GPS Konumunu</text>
+                    <text x="270" y="342" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">İhbar Noktasına Bağla</text>
+
+                    <line x1="270" y1="350" x2="270" y2="480" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <rect x="195" y="480" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="270" y="498" font-size="10" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">PATI-XXXX Takip Kodu Üret</text>
+                    <text x="270" y="512" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Haritada Alarm İkonu Aç</text>
+
+                    <!-- KOL 3: YENİ HAYVAN KAYDI -->
+                    <line x1="405" y1="203" x2="445" y2="203" stroke="#000000" stroke-width="1.8" />
+                    <line x1="445" y1="203" x2="445" y2="238" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+                    <text x="455" y="223" font-size="10.5" font-weight="bold" font-family="'Times New Roman', serif">3. Yeni Kayıt</text>
+
+                    <rect x="375" y="238" width="145" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="447" y="256" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Kayıt Formu Girişi</text>
+                    <text x="447" y="270" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">(Ad, Tür, Kısır, Sağlık)</text>
+
+                    <line x1="447" y1="278" x2="447" y2="310" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <rect x="375" y="310" width="145" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="447" y="328" font-size="10" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Fotoğraf Yükle &amp; Canvas</text>
+                    <text x="447" y="342" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">Base64 ile Boyut Küçült</text>
+
+                    <line x1="447" y1="350" x2="447" y2="480" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <rect x="375" y="480" width="145" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="447" y="512" font-size="10" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">TR-PATI-32-XXXX Küpe</text>
+                    <text x="447" y="512" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Dinamik QR Kod Oluştur</text>
+
+                    <!-- KOL 4: HARİTA VE SAHİPLENME -->
+                    <line x1="495" y1="178" x2="625" y2="178" stroke="#000000" stroke-width="1.8" />
+                    <line x1="625" y1="178" x2="625" y2="238" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+                    <text x="535" y="170" font-size="10.5" font-weight="bold" font-family="'Times New Roman', serif">4. Harita / Sahiplen</text>
+
+                    <rect x="550" y="238" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="625" y="256" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Leaflet Haritayı Yükle</text>
+                    <text x="625" y="270" font-size="9.5" text-anchor="middle" font-family="'Times New Roman', serif">Sokak / Uydu Katmanı</text>
+
+                    <line x1="625" y1="278" x2="625" y2="310" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <rect x="550" y="310" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="625" y="328" font-size="10" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Filtreleme &amp; Arama Yap</text>
+                    <text x="625" y="342" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">(Kedi, Köpek, Acil, Yuva)</text>
+
+                    <line x1="625" y1="350" x2="625" y2="480" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <rect x="550" y="480" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                    <text x="625" y="498" font-size="10" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Sahiplenme Başvuru Formu</text>
+                    <text x="625" y="512" font-size="9" text-anchor="middle" font-family="'Times New Roman', serif">İletişim &amp; Adres Bilgisi Al</text>
+
+                    <!-- BİRLEŞME HATTI -->
+                    <line x1="95" y1="520" x2="95" y2="565" stroke="#000000" stroke-width="1.8" />
+                    <line x1="270" y1="520" x2="270" y2="565" stroke="#000000" stroke-width="1.8" />
+                    <line x1="447" y1="520" x2="447" y2="565" stroke="#000000" stroke-width="1.8" />
+                    <line x1="625" y1="520" x2="625" y2="565" stroke="#000000" stroke-width="1.8" />
+
+                    <line x1="95" y1="565" x2="625" y2="565" stroke="#000000" stroke-width="2" />
+                    <line x1="360" y1="565" x2="360" y2="595" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <!-- VERİTABANI İŞLEMİ -->
+                    <rect x="210" y="595" width="300" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <text x="360" y="613" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Veritabanı / Yerel Hafıza Güncellemesi</text>
+                    <text x="360" y="627" font-size="9.5" text-anchor="middle" font-family="'Times New Roman', serif">verileriKaydet() &amp; Harita Markerlarını Yenile</text>
+
+                    <line x1="360" y1="635" x2="360" y2="668" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <!-- ÇIKTI: KULLANICI BİLDİRİMİ -->
+                    <polygon points="240,668 480,668 450,708 210,708" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <text x="345" y="687" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Ekrana Bilgi Mesajı Göster ("İşlem Başarılı")</text>
+                    <text x="345" y="700" font-size="9.5" text-anchor="middle" font-family="'Times New Roman', serif">Açık Modalı Kapat &amp; Listeleri Tazele</text>
+
+                    <line x1="345" y1="708" x2="345" y2="742" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-bw)" />
+
+                    <!-- BİTİR -->
+                    <rect x="265" y="742" width="160" height="34" rx="17" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                    <text x="345" y="764" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">BİTİR</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="paper-footer">
+            <span>Niksar MYO — Mesleki Çözümleme BP207 Sınavı (Öğrenci: Cemre Sütlü - 254309038)</span>
+            <span>Sayfa 2 / 5</span>
+        </div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- SAYFA 3: SORU 3 - USE-CASE DİYAGRAMI                    -->
+    <!-- ======================================================= -->
+    <div class="paper-page" id="page-3">
+        <table class="exam-table">
+            <tr>
+                <td class="lbl">Fakülte/YO/MYO-Bölüm</td>
+                <td class="val" colspan="4">Niksar MYO</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dönemi/Sınav Türü</td>
+                <td class="val" colspan="4">2026/2027 Güz X Bahar □/ Vize X Final □ Büt. □ Diğer: …………….</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dersin Adı/ Sorumlusu</td>
+                <td class="val" colspan="4">MESLEKI ÇÖZÜMLEME BP207 ÖZDAĞ MUHAMMET ESAT</td>
+            </tr>
+            <tr>
+                <td class="lbl">Öğrenci No/Adı Soyadı</td>
+                <td class="val" colspan="2" style="width:48%;"><strong>254309038 / Cemre Sütlü</strong></td>
+                <td class="lbl" style="width:12%;">İmza</td>
+                <td class="val" style="width:14%;"></td>
+            </tr>
+            <tr>
+                <td class="lbl">Sınıfı</td>
+                <td class="val">2</td>
+                <td class="lbl">Sınav Tarihi/Süresi</td>
+                <td class="val" colspan="2">16/11/2026</td>
+            </tr>
+        </table>
+
+        <table class="question-table">
+            <tr>
+                <td>SORU 3: Projeye ait use-case diyagramlarını çiziniz.</td>
+            </tr>
+        </table>
+
+        <div class="answer-content">
+            <div class="svg-container">
+                <svg viewBox="0 0 740 830" xmlns="http://www.w3.org/2000/svg">
+                    <!-- SİSTEM SINIRI (BOUNDARY) -->
+                    <rect x="155" y="10" width="430" height="810" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" />
+                    <text x="370" y="32" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif" letter-spacing="1">
+                        PATİDESTEK SİSTEM SINIRI (SYSTEM BOUNDARY)
+                    </text>
+
+                    <!-- SOL AKTÖR 1: VATANDAŞ -->
+                    <g transform="translate(15, 115)">
+                        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+                        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+                        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Vatandaş /</text>
+                        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">Hayvansever</text>
+                    </g>
+
+                    <!-- SOL AKTÖR 2: GÖNÜLLÜ -->
+                    <g transform="translate(15, 495)">
+                        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+                        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+                        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Kayıtlı Gönüllü</text>
+                        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Mahalle Sakini</text>
+                    </g>
+
+                    <!-- SAĞ AKTÖR 3: VETERİNER -->
+                    <g transform="translate(635, 115)">
+                        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+                        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+                        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Veteriner Hekim</text>
+                        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Klinik Yetkilisi</text>
+                    </g>
+
+                    <!-- SAĞ AKTÖR 4: YÖNETİCİ -->
+                    <g transform="translate(635, 495)">
+                        <circle cx="45" cy="20" r="14" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="34" x2="45" y2="75" stroke="#000000" stroke-width="2" />
+                        <line x1="15" y1="48" x2="75" y2="48" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="20" y2="115" stroke="#000000" stroke-width="2" />
+                        <line x1="45" y1="75" x2="70" y2="115" stroke="#000000" stroke-width="2" />
+                        <text x="45" y="133" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Sistem Yöneticisi</text>
+                        <text x="45" y="147" font-size="10.5" text-anchor="middle" font-family="'Times New Roman', serif">&amp; Belediye Barınak</text>
+                    </g>
+
+                    <!-- USE CASES -->
+                    <!-- UC-1: QR Okutma -->
+                    <ellipse cx="370" cy="70" rx="135" ry="22" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+                    <text x="370" y="74" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-1: Akıllı QR Küpe/Tasma Okutma</text>
+
+                    <!-- UC-2: Sağlık Karnesi -->
+                    <ellipse cx="370" cy="135" rx="145" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+                    <text x="370" y="139" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-2: Dijital Sağlık Karnesi Görüntüleme</text>
+
+                    <!-- UC-3: Canlı Gözlem -->
+                    <ellipse cx="370" cy="205" rx="140" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+                    <text x="370" y="209" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-3: Canlı Gözlem &amp; Konum Ekleme</text>
+
+                    <!-- UC-4: Acil İhbar Açma -->
+                    <ellipse cx="370" cy="275" rx="145" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <text x="370" y="279" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-4: Acil Yardım &amp; İhbar Talebi Açma</text>
+
+                    <!-- UC-5: Harita Takip -->
+                    <ellipse cx="370" cy="345" rx="150" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+                    <text x="370" y="349" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-5: Harita Üzerinde Arama ve Filtreleme</text>
+
+                    <!-- UC-6: Sahiplenme -->
+                    <ellipse cx="370" cy="415" rx="140" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+                    <text x="370" y="419" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-6: Yuva Arayan Canı Sahiplenme</text>
+
+                    <!-- UC-7: Yeni Hayvan Kaydı -->
+                    <ellipse cx="370" cy="490" rx="145" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <text x="370" y="494" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-7: Yeni Hayvan Kaydı &amp; Küpe No Üretme</text>
+
+                    <!-- UC-7 Include -->
+                    <ellipse cx="370" cy="560" rx="120" ry="19" fill="#ffffff" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3" />
+                    <text x="370" y="564" font-size="10" font-style="italic" text-anchor="middle" font-family="'Times New Roman', serif">&lt;&lt;include&gt;&gt; Dinamik QR Kod Basımı</text>
+                    <line x1="370" y1="515" x2="370" y2="541" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3" />
+
+                    <!-- UC-8: Tedavi / Aşı Girişi -->
+                    <ellipse cx="370" cy="625" rx="145" ry="25" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <text x="370" y="629" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-8: Aşı, Kısırlaştırma &amp; Tedavi Girişi</text>
+
+                    <!-- UC-9: Acil İhbar Yönetimi -->
+                    <ellipse cx="370" cy="695" rx="140" ry="24" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+                    <text x="370" y="699" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-9: Acil İhbar Durumunu Yönet ("Yolda")</text>
+
+                    <!-- UC-10: JSON Yedekleme -->
+                    <ellipse cx="370" cy="765" rx="135" ry="22" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+                    <text x="370" y="769" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">UC-10: JSON Veri İçe / Dışa Aktarma</text>
+
+                    <!-- İLİŞKİ ÇİZGİLERİ -->
+                    <line x1="75" y1="155" x2="240" y2="70" stroke="#000000" stroke-width="1.3" />
+                    <line x1="75" y1="155" x2="228" y2="135" stroke="#000000" stroke-width="1.3" />
+                    <line x1="75" y1="155" x2="235" y2="205" stroke="#000000" stroke-width="1.3" />
+                    <line x1="75" y1="155" x2="230" y2="275" stroke="#000000" stroke-width="1.4" />
+                    <line x1="75" y1="155" x2="225" y2="345" stroke="#000000" stroke-width="1.3" />
+                    <line x1="75" y1="155" x2="235" y2="415" stroke="#000000" stroke-width="1.3" />
+
+                    <line x1="75" y1="535" x2="235" y2="205" stroke="#000000" stroke-width="1.3" />
+                    <line x1="75" y1="535" x2="230" y2="490" stroke="#000000" stroke-width="1.3" />
+                    <line x1="75" y1="535" x2="235" y2="695" stroke="#000000" stroke-width="1.3" />
+                    <line x1="75" y1="535" x2="225" y2="345" stroke="#000000" stroke-width="1.3" />
+
+                    <line x1="640" y1="155" x2="510" y2="135" stroke="#000000" stroke-width="1.3" />
+                    <line x1="640" y1="155" x2="510" y2="490" stroke="#000000" stroke-width="1.3" />
+                    <line x1="640" y1="155" x2="510" y2="625" stroke="#000000" stroke-width="1.5" />
+                    <line x1="640" y1="155" x2="505" y2="695" stroke="#000000" stroke-width="1.3" />
+
+                    <line x1="640" y1="535" x2="510" y2="490" stroke="#000000" stroke-width="1.3" />
+                    <line x1="640" y1="535" x2="505" y2="695" stroke="#000000" stroke-width="1.3" />
+                    <line x1="640" y1="535" x2="500" y2="765" stroke="#000000" stroke-width="1.5" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="paper-footer">
+            <span>Niksar MYO — Mesleki Çözümleme BP207 Sınavı (Öğrenci: Cemre Sütlü - 254309038)</span>
+            <span>Sayfa 3 / 5</span>
+        </div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- SAYFA 4: SORU 4 - E-R (VARLIK-İLİŞKİ) DİYAGRAMI        -->
+    <!-- ======================================================= -->
+    <div class="paper-page" id="page-4">
+        <table class="exam-table">
+            <tr>
+                <td class="lbl">Fakülte/YO/MYO-Bölüm</td>
+                <td class="val" colspan="4">Niksar MYO</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dönemi/Sınav Türü</td>
+                <td class="val" colspan="4">2026/2027 Güz X Bahar □/ Vize X Final □ Büt. □ Diğer: …………….</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dersin Adı/ Sorumlusu</td>
+                <td class="val" colspan="4">MESLEKI ÇÖZÜMLEME BP207 ÖZDAĞ MUHAMMET ESAT</td>
+            </tr>
+            <tr>
+                <td class="lbl">Öğrenci No/Adı Soyadı</td>
+                <td class="val" colspan="2" style="width:48%;"><strong>254309038 / Cemre Sütlü</strong></td>
+                <td class="lbl" style="width:12%;">İmza</td>
+                <td class="val" style="width:14%;"></td>
+            </tr>
+            <tr>
+                <td class="lbl">Sınıfı</td>
+                <td class="val">2</td>
+                <td class="lbl">Sınav Tarihi/Süresi</td>
+                <td class="val" colspan="2">16/11/2026</td>
+            </tr>
+        </table>
+
+        <table class="question-table">
+            <tr>
+                <td>SORU 4: Projeye ait E-R diyagramlarını çiziniz.</td>
+            </tr>
+        </table>
+
+        <div class="answer-content">
+            <div class="svg-container">
+                <svg viewBox="0 0 740 830" xmlns="http://www.w3.org/2000/svg">
+                    <text x="370" y="24" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">
+                        PATİDESTEK E-R (ENTITY - RELATIONSHIP) VERİTABANI DİYAGRAMI
+                    </text>
+                    <text x="370" y="39" font-size="9.5" text-anchor="middle" font-family="'Times New Roman', serif">
+                        [PK: Birincil Anahtar, FK: Yabancı Anahtar, 1-N: Bire-Çok İlişki Kardinalitesi]
+                    </text>
+
+                    <!-- 1. MERKEZİ VARLIK: HAYVANLAR -->
+                    <rect x="245" y="255" width="250" height="205" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                    <rect x="245" y="255" width="250" height="28" fill="#f0f0f0" stroke="#000000" stroke-width="1.2" />
+                    <text x="370" y="274" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">HAYVANLAR (tbl_hayvan)</text>
+
+                    <text x="255" y="302" font-size="10" font-weight="bold" font-family="'Times New Roman', serif">PK  hayvan_id : BIGINT (Auto)</text>
+                    <text x="255" y="317" font-size="10" font-weight="bold" font-family="'Times New Roman', serif">UQ  kupe_no : VARCHAR(35)</text>
+                    <text x="255" y="332" font-size="9.5" font-family="'Times New Roman', serif">• ad : VARCHAR(50)</text>
+                    <text x="255" y="347" font-size="9.5" font-family="'Times New Roman', serif">• tur : VARCHAR(20) [Kedi, Köpek..]</text>
+                    <text x="255" y="362" font-size="9.5" font-family="'Times New Roman', serif">• renk, cinsiyet, yas : VARCHAR</text>
+                    <text x="255" y="377" font-size="9.5" font-family="'Times New Roman', serif">• kisir_durum, asi_durum : VARCHAR</text>
+                    <text x="255" y="392" font-size="9.5" font-family="'Times New Roman', serif">• durum : VARCHAR (Sokak, Sahiplen)</text>
+                    <text x="255" y="407" font-size="9.5" font-family="'Times New Roman', serif">• lat, lng : DECIMAL(10,8) [GPS]</text>
+                    <text x="255" y="422" font-size="9.5" font-family="'Times New Roman', serif">• konum_metni : VARCHAR(255)</text>
+                    <text x="255" y="437" font-size="9.5" font-family="'Times New Roman', serif">• foto_url, kayit_tarihi</text>
+                    <text x="255" y="452" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">FK  kaydeden_id : INT</text>
+
+                    <!-- 2. VARLIK: SAĞLIK GEÇMİŞİ -->
+                    <rect x="510" y="60" width="215" height="150" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <rect x="510" y="60" width="215" height="26" fill="#f0f0f0" stroke="#000000" stroke-width="1.2" />
+                    <text x="617" y="77" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">SAGLIK_GECMISI</text>
+
+                    <text x="520" y="103" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">PK  saglik_id : INT (Auto)</text>
+                    <text x="520" y="118" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">FK  hayvan_id : BIGINT</text>
+                    <text x="520" y="133" font-size="9.5" font-family="'Times New Roman', serif">• islem_turu : VARCHAR(50)</text>
+                    <text x="520" y="148" font-size="9.5" font-family="'Times New Roman', serif">• uygulayan_yetkili : VARCHAR(120)</text>
+                    <text x="520" y="163" font-size="9.5" font-family="'Times New Roman', serif">• aciklama : TEXT</text>
+                    <text x="520" y="178" font-size="9.5" font-family="'Times New Roman', serif">• islem_tarihi : DATE</text>
+
+                    <!-- İLİŞKİ 1 -->
+                    <polygon points="450,175 485,195 450,215 415,195" fill="#ffffff" stroke="#000000" stroke-width="1.4" />
+                    <text x="450" y="199" font-size="9" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Sahiptir</text>
+                    <line x1="380" y1="255" x2="425" y2="205" stroke="#000000" stroke-width="1.4" />
+                    <line x1="475" y1="195" x2="510" y2="175" stroke="#000000" stroke-width="1.4" />
+                    <text x="375" y="243" font-size="10" font-weight="bold">1</text>
+                    <text x="495" y="167" font-size="10" font-weight="bold">N</text>
+
+                    <!-- 3. VARLIK: GÖZLEMLER -->
+                    <rect x="510" y="510" width="215" height="150" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <rect x="510" y="510" width="215" height="26" fill="#f0f0f0" stroke="#000000" stroke-width="1.2" />
+                    <text x="617" y="527" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">GOZLEMLER (tbl_gozlem)</text>
+
+                    <text x="520" y="553" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">PK  gozlem_id : INT (Auto)</text>
+                    <text x="520" y="568" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">FK  hayvan_id : BIGINT</text>
+                    <text x="520" y="583" font-size="9.5" font-family="'Times New Roman', serif">• gozlemci_adi : VARCHAR(80)</text>
+                    <text x="520" y="598" font-size="9.5" font-family="'Times New Roman', serif">• konum_notu : VARCHAR(255)</text>
+                    <text x="520" y="613" font-size="9.5" font-family="'Times New Roman', serif">• not_metni : TEXT</text>
+                    <text x="520" y="628" font-size="9.5" font-family="'Times New Roman', serif">• gozlem_tarihi : DATETIME</text>
+
+                    <!-- İLİŞKİ 2 -->
+                    <polygon points="450,495 485,515 450,535 415,515" fill="#ffffff" stroke="#000000" stroke-width="1.4" />
+                    <text x="450" y="519" font-size="9" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Alır</text>
+                    <line x1="400" y1="460" x2="425" y2="505" stroke="#000000" stroke-width="1.4" />
+                    <line x1="475" y1="520" x2="510" y2="535" stroke="#000000" stroke-width="1.4" />
+                    <text x="390" y="477" font-size="10" font-weight="bold">1</text>
+                    <text x="495" y="550" font-size="10" font-weight="bold">N</text>
+
+                    <!-- 4. VARLIK: SAHİPLENME -->
+                    <rect x="15" y="510" width="215" height="150" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <rect x="15" y="510" width="215" height="26" fill="#f0f0f0" stroke="#000000" stroke-width="1.2" />
+                    <text x="122" y="527" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">SAHIPLENME_BASVURU</text>
+
+                    <text x="25" y="553" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">PK  basvuru_id : INT (Auto)</text>
+                    <text x="25" y="568" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">FK  hayvan_id : BIGINT</text>
+                    <text x="25" y="583" font-size="9.5" font-family="'Times New Roman', serif">• ad_soyad : VARCHAR(80)</text>
+                    <text x="25" y="598" font-size="9.5" font-family="'Times New Roman', serif">• telefon : VARCHAR(20)</text>
+                    <text x="25" y="613" font-size="9.5" font-family="'Times New Roman', serif">• eposta, adres : TEXT</text>
+                    <text x="25" y="628" font-size="9.5" font-family="'Times New Roman', serif">• durum, basvuru_tarihi</text>
+
+                    <!-- İLİŞKİ 3 -->
+                    <polygon points="295,495 330,515 295,535 260,515" fill="#ffffff" stroke="#000000" stroke-width="1.4" />
+                    <text x="295" y="519" font-size="9" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Konudur</text>
+                    <line x1="330" y1="460" x2="310" y2="500" stroke="#000000" stroke-width="1.4" />
+                    <line x1="270" y1="520" x2="230" y2="535" stroke="#000000" stroke-width="1.4" />
+                    <text x="335" y="477" font-size="10" font-weight="bold">1</text>
+                    <text x="238" y="550" font-size="10" font-weight="bold">N</text>
+
+                    <!-- 5. VARLIK: ACİL YARDIM BİLDİRİMİ -->
+                    <rect x="15" y="60" width="215" height="150" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <rect x="15" y="60" width="215" height="26" fill="#f0f0f0" stroke="#000000" stroke-width="1.2" />
+                    <text x="122" y="77" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">ACIL_BILDIRIM</text>
+
+                    <text x="25" y="103" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">PK  bildirim_id : INT (Auto)</text>
+                    <text x="25" y="118" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">UQ  takip_no : VARCHAR(25)</text>
+                    <text x="25" y="133" font-size="9.5" font-family="'Times New Roman', serif">• hayvan_turu : VARCHAR(30)</text>
+                    <text x="25" y="148" font-size="9.5" font-family="'Times New Roman', serif">• yardim_turu : VARCHAR(60)</text>
+                    <text x="25" y="163" font-size="9.5" font-family="'Times New Roman', serif">• lat, lng, konum_metni</text>
+                    <text x="25" y="178" font-size="9.5" font-family="'Times New Roman', serif">• durum, bildirim_tarihi</text>
+
+                    <!-- İLİŞKİ 4 -->
+                    <polygon points="295,175 330,195 295,215 260,195" fill="#ffffff" stroke="#000000" stroke-width="1.4" />
+                    <text x="295" y="199" font-size="9" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">Açar</text>
+                    <line x1="230" y1="175" x2="265" y2="195" stroke="#000000" stroke-width="1.4" />
+                    <line x1="325" y1="205" x2="350" y2="255" stroke="#000000" stroke-width="1.4" />
+                    <text x="238" y="167" font-size="10" font-weight="bold">N</text>
+                    <text x="358" y="243" font-size="10" font-weight="bold">1</text>
+
+                    <!-- 6. VARLIK: KULLANICILAR -->
+                    <rect x="250" y="695" width="240" height="120" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                    <rect x="250" y="695" width="240" height="26" fill="#f0f0f0" stroke="#000000" stroke-width="1.2" />
+                    <text x="370" y="712" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', serif">KULLANICILAR (tbl_kullanici)</text>
+
+                    <text x="260" y="737" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">PK  kullanici_id : INT (Auto)</text>
+                    <text x="260" y="752" font-size="9.5" font-family="'Times New Roman', serif">• ad_soyad : VARCHAR(80)</text>
+                    <text x="260" y="767" font-size="9.5" font-weight="bold" font-family="'Times New Roman', serif">UQ  eposta : VARCHAR(100)</text>
+                    <text x="260" y="782" font-size="9.5" font-family="'Times New Roman', serif">• rol : ENUM ('Vatandas', 'Vet', 'Admin')</text>
+                    <text x="260" y="797" font-size="9.5" font-family="'Times New Roman', serif">• telefon, kayit_tarihi</text>
+
+                    <line x1="370" y1="460" x2="370" y2="695" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,4" />
+                    <text x="378" y="680" font-size="9" font-weight="bold">1 (Yönetir)</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="paper-footer">
+            <span>Niksar MYO — Mesleki Çözümleme BP207 Sınavı (Öğrenci: Cemre Sütlü - 254309038)</span>
+            <span>Sayfa 4 / 5</span>
+        </div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- SAYFA 5: SORU 5 - İLİŞKİSEL YAPI & SQL KODLARI          -->
+    <!-- ======================================================= -->
+    <div class="paper-page" id="page-5">
+        <table class="exam-table">
+            <tr>
+                <td class="lbl">Fakülte/YO/MYO-Bölüm</td>
+                <td class="val" colspan="4">Niksar MYO</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dönemi/Sınav Türü</td>
+                <td class="val" colspan="4">2026/2027 Güz X Bahar □/ Vize X Final □ Büt. □ Diğer: …………….</td>
+            </tr>
+            <tr>
+                <td class="lbl">Dersin Adı/ Sorumlusu</td>
+                <td class="val" colspan="4">MESLEKI ÇÖZÜMLEME BP207 ÖZDAĞ MUHAMMET ESAT</td>
+            </tr>
+            <tr>
+                <td class="lbl">Öğrenci No/Adı Soyadı</td>
+                <td class="val" colspan="2" style="width:48%;"><strong>254309038 / Cemre Sütlü</strong></td>
+                <td class="lbl" style="width:12%;">İmza</td>
+                <td class="val" style="width:14%;"></td>
+            </tr>
+            <tr>
+                <td class="lbl">Sınıfı</td>
+                <td class="val">2</td>
+                <td class="lbl">Sınav Tarihi/Süresi</td>
+                <td class="val" colspan="2">16/11/2026</td>
+            </tr>
+        </table>
+
+        <table class="question-table">
+            <tr>
+                <td>SORU 5: Projeye ait Veritabanı ilişkisel yapısını ve tablolara ait SQL oluşturma kodlarını yazınız.</td>
+            </tr>
+        </table>
+
+        <div class="answer-content">
+            <div style="font-size:10.5px; margin-bottom:5px; background:#f5f5f5; padding:4px 6px; border:1px solid #000000;">
+                <strong>A) İlişkisel Veritabanı Mantıksal Şeması (Relational Schema):</strong><br>
+                • <strong>HAYVANLAR</strong> (<u>hayvan_id</u>, kupe_no*, ad, tur, renk, kisir_durum, asi_durum, genel_saglik, durum, lat, lng, konum_metni, foto_url)<br>
+                • <strong>SAGLIK_GECMISI</strong> (<u>saglik_id</u>, <i>hayvan_id</i>, islem_turu, uygulayan_yetkili, aciklama, islem_tarihi)<br>
+                • <strong>GOZLEMLER</strong> (<u>gozlem_id</u>, <i>hayvan_id</i>, gozlemci_adi, konum_notu, not_metni, gozlem_tarihi)<br>
+                • <strong>ACIL_BILDIRIMLER</strong> (<u>bildirim_id</u>, takip_no*, hayvan_turu, yardim_turu, lat, lng, konum_metni, detay, durum, tarih)<br>
+                • <strong>SAHIPLENME_BASVURULARI</strong> (<u>basvuru_id</u>, <i>hayvan_id</i>, ad_soyad, telefon, eposta, adres, aciklama, durum, basvuru_tarihi)
+            </div>
+
+            <div class="sql-box"><span class="sql-comm">-- =========================================================================</span>
+<span class="sql-comm">-- B) VERİTABANI OLUŞTURMA (DDL) VE İLİŞKİ KISITLAMA (CONSTRAINT) KODLARI</span>
+<span class="sql-comm">-- =========================================================================</span>
+
+<span class="sql-comm">-- 1. HAYVANLAR TABLOSU (Merkezi Varlık)</span>
+<span class="sql-kw">CREATE TABLE</span> hayvanlar (
+    hayvan_id <span class="sql-kw">BIGINT AUTO_INCREMENT PRIMARY KEY</span>,
+    kupe_no <span class="sql-kw">VARCHAR(35) NOT NULL UNIQUE</span>, <span class="sql-comm">-- Akıllı QR Küpe No (Örn: TR-PATI-32-0041)</span>
+    ad <span class="sql-kw">VARCHAR(50) NOT NULL</span>,
+    tur <span class="sql-kw">VARCHAR(20) NOT NULL CHECK</span> (tur <span class="sql-kw">IN</span> ('Kedi', 'Köpek', 'Diğer')),
+    renk <span class="sql-kw">VARCHAR(40)</span>,
+    kisir_durum <span class="sql-kw">VARCHAR(40) DEFAULT</span> 'Bilinmiyor',
+    asi_durum <span class="sql-kw">VARCHAR(40) DEFAULT</span> 'Bilinmiyor',
+    genel_saglik <span class="sql-kw">VARCHAR(40) DEFAULT</span> 'Sağlıklı & Neşeli',
+    durum <span class="sql-kw">VARCHAR(40) DEFAULT</span> 'Sokak Sakini', <span class="sql-comm">-- Sahiplendirme, Kayıp, Tedavi</span>
+    lat <span class="sql-kw">DECIMAL(10, 8) NOT NULL</span>, <span class="sql-comm">-- Harita GPS Enlem</span>
+    lng <span class="sql-kw">DECIMAL(11, 8) NOT NULL</span>, <span class="sql-comm">-- Harita GPS Boylam</span>
+    konum_metni <span class="sql-kw">VARCHAR(255) NOT NULL</span>,
+    foto_url <span class="sql-kw">TEXT</span>,
+    aciklama <span class="sql-kw">TEXT</span>,
+    kayit_tarihi <span class="sql-kw">DATETIME DEFAULT CURRENT_TIMESTAMP</span>
+);
+
+<span class="sql-comm">-- 2. SAĞLIK GEÇMİŞİ VE ZAMAN TÜNELİ TABLOSU (1-N İlişki)</span>
+<span class="sql-kw">CREATE TABLE</span> saglik_gecmisi (
+    saglik_id <span class="sql-kw">INT AUTO_INCREMENT PRIMARY KEY</span>,
+    hayvan_id <span class="sql-kw">BIGINT NOT NULL</span>,
+    islem_turu <span class="sql-kw">VARCHAR(50) NOT NULL</span>, <span class="sql-comm">-- Aşı, Kısırlaştırma, Parazit, Cerrahi</span>
+    uygulayan_yetkili <span class="sql-kw">VARCHAR(120) NOT NULL</span>, <span class="sql-comm">-- Veteriner Hekim / Klinik</span>
+    aciklama <span class="sql-kw">TEXT</span>,
+    islem_tarihi <span class="sql-kw">DATE NOT NULL</span>,
+    <span class="sql-kw">CONSTRAINT</span> fk_saglik_hayvan <span class="sql-kw">FOREIGN KEY</span> (hayvan_id) 
+        <span class="sql-kw">REFERENCES</span> hayvanlar(hayvan_id) <span class="sql-kw">ON DELETE CASCADE ON UPDATE CASCADE</span>
+);
+
+<span class="sql-comm">-- 3. GÖNÜLLÜ VE VATANDAŞ CANLI GÖZLEMLERİ (1-N İlişki)</span>
+<span class="sql-kw">CREATE TABLE</span> gozlemler (
+    gozlem_id <span class="sql-kw">INT AUTO_INCREMENT PRIMARY KEY</span>,
+    hayvan_id <span class="sql-kw">BIGINT NOT NULL</span>,
+    gozlemci_adi <span class="sql-kw">VARCHAR(80) NOT NULL</span>,
+    konum_notu <span class="sql-kw">VARCHAR(255) NOT NULL</span>,
+    not_metni <span class="sql-kw">TEXT NOT NULL</span>,
+    gozlem_tarihi <span class="sql-kw">DATETIME DEFAULT CURRENT_TIMESTAMP</span>,
+    <span class="sql-kw">CONSTRAINT</span> fk_gozlem_hayvan <span class="sql-kw">FOREIGN KEY</span> (hayvan_id) 
+        <span class="sql-kw">REFERENCES</span> hayvanlar(hayvan_id) <span class="sql-kw">ON DELETE CASCADE</span>
+);
+
+<span class="sql-comm">-- 4. ACİL YARDIM VE YARALI İHBAR BİLDİRİMLERİ TABLOSU</span>
+<span class="sql-kw">CREATE TABLE</span> acil_bildirimler (
+    bildirim_id <span class="sql-kw">INT AUTO_INCREMENT PRIMARY KEY</span>,
+    takip_no <span class="sql-kw">VARCHAR(25) NOT NULL UNIQUE</span>, <span class="sql-comm">-- Örn: PATI-482190</span>
+    hayvan_turu <span class="sql-kw">VARCHAR(30) NOT NULL</span>,
+    yardim_turu <span class="sql-kw">VARCHAR(60) NOT NULL</span>, <span class="sql-comm">-- Yaralı/Acil, Mama/Su, Barınma</span>
+    lat <span class="sql-kw">DECIMAL(10, 8) NOT NULL</span>,
+    lng <span class="sql-kw">DECIMAL(11, 8) NOT NULL</span>,
+    konum_metni <span class="sql-kw">VARCHAR(255) NOT NULL</span>,
+    detay <span class="sql-kw">TEXT</span>,
+    durum <span class="sql-kw">VARCHAR(30) DEFAULT</span> 'Beklemede' <span class="sql-kw">CHECK</span> (durum <span class="sql-kw">IN</span> ('Beklemede', 'Gönüllü Yolda', 'Çözüldü')),
+    bildirim_tarihi <span class="sql-kw">DATETIME DEFAULT CURRENT_TIMESTAMP</span>
+);
+
+<span class="sql-comm">-- 5. SAHİPLENME BAŞVURULARI TABLOSU</span>
+<span class="sql-kw">CREATE TABLE</span> sahiplenme_basvurulari (
+    basvuru_id <span class="sql-kw">INT AUTO_INCREMENT PRIMARY KEY</span>,
+    hayvan_id <span class="sql-kw">BIGINT NOT NULL</span>,
+    ad_soyad <span class="sql-kw">VARCHAR(80) NOT NULL</span>,
+    telefon <span class="sql-kw">VARCHAR(20) NOT NULL</span>,
+    eposta <span class="sql-kw">VARCHAR(100)</span>,
+    adres <span class="sql-kw">TEXT NOT NULL</span>,
+    deneyim_aciklama <span class="sql-kw">TEXT</span>,
+    basvuru_durumu <span class="sql-kw">VARCHAR(30) DEFAULT</span> 'İncelemede',
+    basvuru_tarihi <span class="sql-kw">DATETIME DEFAULT CURRENT_TIMESTAMP</span>,
+    <span class="sql-kw">CONSTRAINT</span> fk_sahiplen_hayvan <span class="sql-kw">FOREIGN KEY</span> (hayvan_id) 
+        <span class="sql-kw">REFERENCES</span> hayvanlar(hayvan_id) <span class="sql-kw">ON DELETE RESTRICT</span>
+);
+
+<span class="sql-comm">-- PERFORMANS İÇİN İNDEKSLER (INDEX)</span>
+<span class="sql-kw">CREATE INDEX</span> idx_hayvan_kupe <span class="sql-kw">ON</span> hayvanlar(kupe_no);
+<span class="sql-kw">CREATE INDEX</span> idx_hayvan_koordinat <span class="sql-kw">ON</span> hayvanlar(lat, lng);
+<span class="sql-kw">CREATE INDEX</span> idx_bildirim_takip <span class="sql-kw">ON</span> acil_bildirimler(takip_no);</div>
+        </div>
+
+        <div class="paper-footer">
+            <span>Niksar MYO — Mesleki Çözümleme BP207 Sınavı (Öğrenci: Cemre Sütlü - 254309038)</span>
+            <span>Sayfa 5 / 5</span>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatiDestek — Akademik İnfografik Afiş (Taslak)</title>
+<style>
+  @page {
+    size: 1240px 1754px;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg: #F2F7F4;
+    --card: #FFFFFF;
+    --forest: #123526;
+    --green: #258A5C;
+    --green-soft: #E8F5EE;
+    --teal: #2A9D8F;
+    --teal-soft: #E5F4F2;
+    --orange: #F77F00;
+    --orange-soft: #FFF2E2;
+    --red: #E63946;
+    --red-soft: #FDECEF;
+    --purple: #6D28D9;
+    --purple-soft: #F3EEFF;
+    --text: #1B2B22;
+    --muted: #4D6357;
+    --border: #D7E6DC;
+  }
+
+  html, body {
+    width: 1240px;
+    height: 1754px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'Bahnschrift', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .poster {
+    width: 1240px;
+    height: 1754px;
+    padding: 20px 32px 18px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    background:
+      radial-gradient(circle at 95% 4%, rgba(42, 157, 143, 0.10), transparent 30%),
+      radial-gradient(circle at 5% 96%, rgba(37, 138, 92, 0.08), transparent 30%),
+      var(--bg);
+  }
+
+  /* ================= 1. HEADER ================= */
+  .header-banner {
+    background: linear-gradient(135deg, #102F21 0%, #194A34 62%, #1E5D48 100%);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 15px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    align-items: center;
+    box-shadow: 0 10px 26px rgba(16, 47, 33, 0.16);
+    border-bottom: 4px solid var(--orange);
+  }
+
+  .uni-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #DDF5E8;
+    margin-bottom: 10px;
+  }
+
+  .project-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--orange), #FF9F33);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(247, 127, 0, 0.35);
+  }
+
+  .project-title {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+
+  .project-title span {
+    color: #FFB347;
+  }
+
+  .project-subtitle {
+    margin-top: 6px;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #BBE7D0;
+  }
+
+  .team-card {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    padding: 13px 18px;
+    min-width: 270px;
+    text-align: right;
+  }
+
+  .team-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FFD18C;
+    margin-bottom: 4px;
+  }
+
+  .team-name {
+    font-size: 21px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.2;
+  }
+
+  .team-id {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #DDF5E8;
+    margin-top: 2px;
+  }
+
+  .draft-pill {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(247, 127, 0, 0.25);
+    border: 1px solid rgba(255, 179, 71, 0.55);
+    color: #FFE0B2;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  /* ================= SECTION TITLE ================= */
+  .sec-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 14px rgba(18, 53, 38, 0.04);
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--forest);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .sec-num {
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    background: var(--green);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ================= 2. PROBLEM & AMAC ================= */
+  .pa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.85fr;
+    gap: 14px;
+  }
+
+  .mini-card {
+    border-radius: 14px;
+    padding: 13px 15px;
+    border: 1px solid;
+  }
+
+  .mini-card.prob {
+    background: #FFF9FA;
+    border-color: #F8C9CE;
+  }
+
+  .mini-card.goal {
+    background: #F7FCF9;
+    border-color: #BDE4CE;
+  }
+
+  .mini-card.target {
+    background: #F6FBF9;
+    border-color: #BFE3DE;
+  }
+
+  .mini-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14.5px;
+    font-weight: 800;
+    margin-bottom: 9px;
+  }
+
+  .mini-card.prob h3 { color: var(--red); }
+  .mini-card.goal h3 { color: var(--green); }
+  .mini-card.target h3 { color: var(--teal); }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .bullet-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .b-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .prob .b-dot { background: var(--red-soft); color: var(--red); }
+  .goal .b-dot { background: var(--green-soft); color: var(--green); }
+
+  .target-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .target-chip {
+    background: #FFFFFF;
+    border: 1px solid #CFE7E3;
+    border-radius: 10px;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  /* ================= 3. MIMARI & TEKNOLOJILER ================= */
+  .arch-flow {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .arch-node {
+    background: #F9FCFA;
+    border: 1.5px solid var(--border);
+    border-top: 4px solid var(--nc, var(--green));
+    border-radius: 13px;
+    padding: 11px 12px;
+    text-align: center;
+  }
+
+  .arch-node-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--nbg, var(--green-soft));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .arch-node h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 2px;
+  }
+
+  .arch-node p {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .arch-arrow {
+    display: flex;
+    justify-content: center;
+    color: var(--teal);
+  }
+
+  .tech-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #F4F9F6;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 14px;
+  }
+
+  .tech-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--forest);
+    white-space: nowrap;
+  }
+
+  .tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .tech-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid #CCE0D3;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  /* ================= 4. ARAYUZ GORSELLERI ================= */
+  .screens-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .screen-card {
+    background: #F7FBF8;
+    border: 1.5px solid #CFE2D6;
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen-img-wrap {
+    height: 336px;
+    background: #F6FAF7;
+    overflow: hidden;
+    border-bottom: 1px solid #DCE9E0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .screen-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  .screen-cap {
+    padding: 8px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--forest);
+    background: #FFFFFF;
+  }
+
+  .screen-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  /* ================= 5 & 6. BOTTOM ROW ================= */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1.65fr 0.78fr;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    margin-top: 4px;
+  }
+
+  .status-col {
+    background: #F7FBF8;
+    border: 1px solid var(--border);
+    border-top: 3.5px solid var(--sc, var(--green));
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+
+  .status-col h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .status-col li {
+    font-size: 12.2px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.3;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .status-col li::before {
+    content: "•";
+    color: var(--sc, var(--green));
+    font-weight: 900;
+  }
+
+  .qr-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1.5px solid rgba(247, 127, 0, 0.45);
+    background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
+  }
+
+  .qr-placeholder {
+    flex: 1;
+    border: 2px dashed var(--orange);
+    border-radius: 14px;
+    background: var(--orange-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .qr-placeholder strong {
+    font-size: 14px;
+    font-weight: 800;
+    color: #B45309;
+  }
+
+  .qr-placeholder span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #78350F;
+    line-height: 1.35;
+  }
+
+  .qr-badge-draft {
+    background: #FFFFFF;
+    border: 1px solid #FDBA74;
+    color: #C2410C;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* ================= FOOTER ================= */
+  .poster-footer {
+    background: var(--forest);
+    color: #DDF5E8;
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .poster-footer span strong {
+    color: #FFB347;
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+
+    <!-- 1. ÜST BAŞLIK (HEADER) -->
+    <header class="header-banner">
+      <div>
+        <div class="uni-line">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Tokat Gaziosmanpaşa Üniversitesi / Niksar MYO – Bilgisayar Teknolojileri Bölümü Bilgisayar Programcılığı
+        </div>
+        <div class="project-title-row">
+          <div class="logo-badge">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF">
+              <circle cx="7" cy="8.5" r="2.1"/>
+              <circle cx="11" cy="6.2" r="2"/>
+              <circle cx="15.2" cy="6.8" r="2"/>
+              <circle cx="18.2" cy="9.8" r="2"/>
+              <path d="M12.2 11.2c-3.1 0-5.4 2.3-5.4 4.8 0 1.7 1.3 2.8 3 2.8 1 0 1.6-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.1 3-2.8 0-2.5-2.3-4.8-5.4-4.8z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="project-title">Pati<span>Destek</span></h1>
+            <div class="project-subtitle">Sokak Hayvanları Akıllı QR Küpe ve Destek Portalı</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-label">Proje Ekibi</div>
+        <div class="team-name">Cemre Sütlü</div>
+        <div class="team-id">Öğrenci No: 254309038</div>
+        <div class="draft-pill">TASLAK SÜRÜM • 2026</div>
+      </div>
+    </header>
+
+    <!-- 2. PROBLEM VE AMAÇ -->
+    <section class="sec-box">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">2</span> Problem, Amaç ve Hedef Kitle</div>
+      </div>
+      <div class="pa-grid">
+        <div class="mini-card prob">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Çözülen Problem
+          </h3>
+          <ul class="bullet-list">
+            <li><span class="b-dot">!</span> Aşı ve kısırlaştırma kayıtlarının dağınık olması</li>
+            <li><span class="b-dot">!</span> Acil yaralanma ve kayıplarda iletişim gecikmesi</li>
+            <li><span class="b-dot">!</span> Sahadaki gönüllü koordinasyon eksikliği</li>
+          </ul>
+        </div>
+
+        <div class="mini-card goal">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Proje Amacı
+          </h3>
+          <ul class="bullet-list">
+            <li><span class="b-dot">✓</span> QR küpe ile saniyeler içinde dijital karne</li>
+            <li><span class="b-dot">✓</span> Canlı harita ve tek tıkla acil ihbar</li>
+            <li><span class="b-dot">✓</span> Sahiplendirme ve gözlem takibini hızlandırma</li>
+          </ul>
+        </div>
+
+        <div class="mini-card target">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Hedef Kitle
+          </h3>
+          <div class="target-grid">
+            <div class="target-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#258A5C" stroke-width="2.3"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Vatandaşlar
+            </div>
+            <div class="target-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F77F00" stroke-width="2.3"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              Gönüllüler
+            </div>
+            <div class="target-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="2.3"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Veterinerler
+            </div>
+            <div class="target-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.3"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              Belediyeler
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SİSTEM MİMARİSİ VE KULLANILAN TEKNOLOJİLER -->
+    <section class="sec-box">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num" style="background: var(--teal);">3</span> Sistem Mimarisi ve Kullanılan Teknolojiler</div>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-node" style="--nc: #258A5C; --nbg: #E8F5EE;">
+          <div class="arch-node-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#258A5C" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg>
+          </div>
+          <h4>1. Kayıt &amp; QR Üretimi</h4>
+          <p>Form + TR-PATI QR kod</p>
+        </div>
+
+        <div class="arch-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="arch-node" style="--nc: #2A9D8F; --nbg: #E5F4F2;">
+          <div class="arch-node-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="2.3"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <h4>2. Yerel Veri &amp; JSON</h4>
+          <p>LocalStorage + Yedekleme</p>
+        </div>
+
+        <div class="arch-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="arch-node" style="--nc: #F77F00; --nbg: #FFF2E2;">
+          <div class="arch-node-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F77F00" stroke-width="2.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h4>3. Harita &amp; Konum</h4>
+          <p>Leaflet.js + Canlı GPS</p>
+        </div>
+
+        <div class="arch-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <div class="arch-node" style="--nc: #E63946; --nbg: #FDECEF;">
+          <div class="arch-node-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2.3"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h4>4. Acil İhbar &amp; Profil</h4>
+          <p>Anlık bildirim &amp; gözlem</p>
+        </div>
+      </div>
+
+      <div class="tech-bar">
+        <div class="tech-label">Kullanılan Teknolojiler:</div>
+        <div class="tech-pills">
+          <span class="tech-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E34F26" stroke-width="2.4"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            HTML5
+          </span>
+          <span class="tech-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1572B6" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+            CSS3
+          </span>
+          <span class="tech-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
+            JavaScript (ES6+)
+          </span>
+          <span class="tech-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#258A5C" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Leaflet.js
+          </span>
+          <span class="tech-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B2B22" stroke-width="2.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg>
+            qrcode.js
+          </span>
+          <span class="tech-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="2.4"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            LocalStorage &amp; JSON
+          </span>
+          <span class="tech-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.4"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Responsive UI
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ARAYÜZ VE UYGULAMA GÖRSELLERİ -->
+    <section class="sec-box">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num" style="background: var(--orange);">4</span> Arayüz ve Uygulama Ekran Görüntüleri</div>
+      </div>
+      <div class="screens-grid">
+        <div class="screen-card">
+          <div class="screen-img-wrap">
+            <img src="afis_gorselleri/ekran_1_anasayfa.png" alt="PatiDestek Ana Sayfa Arayüzü">
+          </div>
+          <div class="screen-cap">
+            <span>Ana Sayfa &amp; Hızlı Erişim Paneli</span>
+            <span class="screen-tag">Giriş Ekranı</span>
+          </div>
+        </div>
+
+        <div class="screen-card">
+          <div class="screen-img-wrap">
+            <img src="afis_gorselleri/ekran_2_hayvanlar.png" alt="Kayıtlı Hayvanlar ve Dijital Pasaportlar">
+          </div>
+          <div class="screen-cap">
+            <span>Kayıtlı Hayvanlar &amp; Akıllı Filtreleme</span>
+            <span class="screen-tag">Dijital Pasaport</span>
+          </div>
+        </div>
+
+        <div class="screen-card">
+          <div class="screen-img-wrap">
+            <img src="afis_gorselleri/ekran_3_qr_kimlik.png" alt="QR Küpe ve Tasma Etiketi Modalı">
+          </div>
+          <div class="screen-cap">
+            <span>QR Küpe / Tasma Kimliği &amp; Yazdırma</span>
+            <span class="screen-tag" style="background: var(--teal-soft); color: var(--teal);">qrcode.js</span>
+          </div>
+        </div>
+
+        <div class="screen-card">
+          <div class="screen-img-wrap">
+            <img src="afis_gorselleri/ekran_4_acil_yardim.png" alt="Acil Yardım Bildirimi ve İletişim Rehberi">
+          </div>
+          <div class="screen-cap">
+            <span>Acil Yardım Bildirimi &amp; İletişim Rehberi</span>
+            <span class="screen-tag" style="background: var(--red-soft); color: var(--red);">Acil Modül</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJE DURUMU / ÇIKTILAR & 6. DİJİTAL ERİŞİM -->
+    <div class="bottom-row">
+      <section class="sec-box">
+        <div class="sec-head" style="margin-bottom: 8px;">
+          <div class="sec-title"><span class="sec-num" style="background: var(--purple);">5</span> Proje Durumu ve Çıktılar</div>
+        </div>
+        <div class="status-grid">
+          <div class="status-col" style="--sc: #258A5C;">
+            <h4>Tamamlanma Durumu</h4>
+            <ul>
+              <li>Çalışan web prototipi (MVP) tamamlandı</li>
+              <li>Kayıt, QR üretim, harita &amp; acil ihbar aktif</li>
+              <li>Aydınlık/Karanlık tema &amp; JSON yedekleme hazır</li>
+            </ul>
+          </div>
+
+          <div class="status-col" style="--sc: #2A9D8F;">
+            <h4>Test Sonuçları</h4>
+            <ul>
+              <li>Masaüstü ve mobil ekranlarda responsive test</li>
+              <li>Dinamik QR kod üretimi ve arama/filtre doğrulandı</li>
+              <li>LocalStorage veri kalıcılığı sorunsuz çalışıyor</li>
+            </ul>
+          </div>
+
+          <div class="status-col" style="--sc: #F77F00;">
+            <h4>Somut Faydalar</h4>
+            <ul>
+              <li>Uygulama kurmadan kamerayla QR erişim</li>
+              <li>Acil durumlarda hızlı gönüllü yönlendirmesi</li>
+              <li>Şeffaf aşı, kısırlaştırma ve yuva takibi</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-box qr-section">
+        <div class="sec-head" style="margin-bottom: 8px;">
+          <div class="sec-title"><span class="sec-num" style="background: var(--orange);">6</span> Dijital Erişim</div>
+        </div>
+        <div class="qr-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            <path d="M14 14h3v3h-3zM19 14h2v5h-5v-2M14 19h2v2h-2z"/>
+          </svg>
+          <strong>QR KOD ALANI (TASLAK)</strong>
+          <span>Demo Video (YouTube) / GitHub Repo<br>bağlantısı buraya eklenecektir.</span>
+          <div class="qr-badge-draft">Link Eklenecek</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="poster-footer">
+      <span><strong>PatiDestek</strong> • TOGÜ Niksar MYO — Bilgisayar Programcılığı Proje Afişi (Taslak)</span>
+      <span>Cemre Sütlü (254309038) • 2026</span>
+    </footer>
+  </div>
+</body>
+</html>
